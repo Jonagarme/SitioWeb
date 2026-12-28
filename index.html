@@ -1,532 +1,1034 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Logify — Sistema de Punto de Venta y Facturación</title>
-  <meta name="description" content="Logify: Gestión, control de inventario, punto de venta y facturación electrónica robusta para tu negocio." />
+  <title>Logify — Facturación electrónica y POS en Ecuador</title>
+  <meta name="description" content="Con Logify facturas al SRI desde la nube, controlas el inventario y Kardex de cada sucursal, y conectas tu sistema por API REST. Compara planes y prueba la demo." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./assets/img/software.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Favicon -->
-  <link rel="icon" href="./assets/img/software.ico" type="image/svg+xml">
-  <meta name="theme-color" content="#0b1117" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7fbff" media="(prefers-color-scheme: light)">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="./styles/main.css" />
-  <link rel="stylesheet" href="./styles/api-comparison.css" />
   <script defer src="./scripts/main.js"></script>
 </head>
 <body>
-  <header class="site-header">
+  <!-- Header -->
+  <header class="site-header" id="site-header">
     <div class="container nav">
-      <a class="brand" href="#home">
+      <a class="brand" href="#home" aria-label="Logify inicio">
         <img class="brand-logo" src="./assets/img/logo.jpeg" alt="Logify Logo" />
         <span class="brand-name">Logify</span>
       </a>
+
       <nav class="menu" aria-label="Principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#soluciones">Soluciones</a>
-        <a href="#tecnologias">Tecnologías</a>
-        <a href="#por-que">¿Por qué?</a>
-        <a href="#contacto">Contacto</a>
+        <div class="nav-dropdown" id="nav-producto">
+          <button class="nav-dropdown-trigger" type="button" aria-expanded="false" aria-haspopup="true">
+            Producto
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-panel mega-menu" role="menu">
+            <div class="mega-cols">
+              <div class="mega-col">
+                <div class="mega-heading">
+                  <i class="fa-solid fa-store" aria-hidden="true"></i>
+                  <span>VENTAS</span>
+                </div>
+                <a class="dropdown-item" href="#modulo/pos" data-module="pos" role="menuitem">
+                  <strong>Punto de venta</strong>
+                  <small>Cobra rápido en caja y emite facturas al instante.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/catalogo" data-module="catalogo" role="menuitem">
+                  <strong>Catálogo</strong>
+                  <small>Productos con código de barras, costos e IVA.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/inventario" data-module="inventario" role="menuitem">
+                  <strong>Inventario</strong>
+                  <small>Stock y Kardex por sucursal con traslados.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/compras" data-module="compras" role="menuitem">
+                  <strong>Compras</strong>
+                  <small>Proveedores, compras e ingreso a bodega.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/sucursales" data-module="sucursales" role="menuitem">
+                  <strong>Sucursales</strong>
+                  <small>Locales independientes y usuarios ilimitados.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/cierre" data-module="cierre" role="menuitem">
+                  <strong>Cierre de caja</strong>
+                  <small>Arqueos y resumen por forma de pago.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/proformas" data-module="proformas" role="menuitem">
+                  <strong>Proformas y cobros</strong>
+                  <small>Cotizaciones y seguimiento de pagos.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/dashboard" data-module="dashboard" role="menuitem">
+                  <strong>Dashboard administrativo</strong>
+                  <small>Métricas y reportes en tiempo real.</small>
+                </a>
+              </div>
+
+              <div class="mega-col mega-col-divider">
+                <div class="mega-heading">
+                  <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                  <span>FACTURACIÓN</span>
+                </div>
+                <a class="dropdown-item" href="#modulo/facturacion" data-module="facturacion" role="menuitem">
+                  <strong>Facturación electrónica</strong>
+                  <small>Emisión directa al SRI con firma XAdES-BES.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/comprobantes" data-module="comprobantes" role="menuitem">
+                  <strong>Comprobantes</strong>
+                  <small>Facturas, notas, retenciones y guías.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/portal" data-module="portal" role="menuitem">
+                  <strong>Portal de clientes</strong>
+                  <small>Consulta y descarga de XML y RIDE en línea.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/ats" data-module="ats" role="menuitem">
+                  <strong>Recibidos y ATS</strong>
+                  <small>Comprobantes recibidos y preparación ATS.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/descarga" data-module="descarga" role="menuitem">
+                  <strong>Descarga masiva</strong>
+                  <small>Exporta XML y PDF por rango de fechas.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/contable" data-module="contable" role="menuitem">
+                  <strong>Sistema Contable <span class="badge-soon">próximamente</span></strong>
+                  <small>Asientos automáticos y balances.</small>
+                </a>
+                <a class="dropdown-item" href="#modulo/migracion" data-module="migracion" role="menuitem">
+                  <strong>Migración</strong>
+                  <small>Trae tu historial sin perder datos.</small>
+                </a>
+              </div>
+            </div>
+            <div class="dropdown-footer">
+              <span>¿Necesitas integrar tu sistema propio?</span>
+              <a href="#desarrolladores">Ver API REST <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <a href="#desarrolladores">API</a>
+        <a href="#planes">Precios</a>
+        <a href="#arquitectura">Nosotros</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://api.nexusfact.com/swagger/" target="_blank" rel="noopener">Docs</a>
       </nav>
-  <a class="btn ghost" href="https://logify.nexusfact.com/login.php" target="_blank">Iniciar Sesión</a>
-  <a class="btn primary" href="#contacto">Cotizar</a>
-  <button id="theme-toggle" class="btn ghost" aria-pressed="false" title="Cambiar tema">☾</button>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="drawer">☰</button>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Cambiar tema" title="Cambiar tema">
+          <i class="fa-regular fa-moon"></i>
+        </button>
+        <a class="btn outline sm" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Ingresar</a>
+        <a class="btn dark sm" href="#contacto">Cotizar</a>
+        <button class="menu-toggle icon-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </div>
-    <nav id="drawer" class="drawer" hidden>
-      <a href="#servicios">Servicios</a>
-  <a href="#soluciones">Soluciones</a>
-      <a href="#tecnologias">Tecnologías</a>
-      <a href="#por-que">¿Por qué?</a>
-      <a href="#contacto">Contacto</a>
-      <a class="btn ghost" href="https://logify.nexusfact.com/login.php" target="_blank">Iniciar Sesión</a>
-      <a class="btn primary" href="#contacto">Cotizar</a>
-  <button id="theme-toggle-drawer" class="btn ghost" aria-pressed="false" title="Cambiar tema">☾</button>
+
+    <nav id="drawer" class="drawer" hidden aria-label="Móvil">
+      <div class="drawer-section-label">Ventas</div>
+      <a href="#modulo/pos" data-module="pos" class="drawer-sub">Punto de venta</a>
+      <a href="#modulo/catalogo" data-module="catalogo" class="drawer-sub">Catálogo</a>
+      <a href="#modulo/inventario" data-module="inventario" class="drawer-sub">Inventario</a>
+      <a href="#modulo/compras" data-module="compras" class="drawer-sub">Compras</a>
+      <a href="#modulo/sucursales" data-module="sucursales" class="drawer-sub">Sucursales</a>
+      <a href="#modulo/cierre" data-module="cierre" class="drawer-sub">Cierre de caja</a>
+      <a href="#modulo/proformas" data-module="proformas" class="drawer-sub">Proformas y cobros</a>
+      <a href="#modulo/dashboard" data-module="dashboard" class="drawer-sub">Dashboard administrativo</a>
+      <div class="drawer-section-label">Facturación</div>
+      <a href="#modulo/facturacion" data-module="facturacion" class="drawer-sub">Facturación electrónica</a>
+      <a href="#modulo/comprobantes" data-module="comprobantes" class="drawer-sub">Comprobantes</a>
+      <a href="#modulo/portal" data-module="portal" class="drawer-sub">Portal de clientes</a>
+      <a href="#modulo/ats" data-module="ats" class="drawer-sub">Recibidos y ATS</a>
+      <a href="#modulo/descarga" data-module="descarga" class="drawer-sub">Descarga masiva</a>
+      <a href="#modulo/contable" data-module="contable" class="drawer-sub">Sistema Contable (próx.)</a>
+      <a href="#modulo/migracion" data-module="migracion" class="drawer-sub">Migración</a>
+      <a href="#desarrolladores">API</a>
+      <a href="#planes">Precios</a>
+      <a href="#arquitectura">Nosotros</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://api.nexusfact.com/swagger/" target="_blank" rel="noopener">Docs</a>
+      <div class="drawer-actions">
+        <a class="btn ghost" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Ingresar</a>
+        <a class="btn primary" href="#contacto">Cotizar</a>
+      </div>
     </nav>
   </header>
 
-  <main>
+  <!-- Dedicated Module View (shown when clicking any Producto menu option) -->
+  <section id="module-view" class="module-view" hidden aria-live="polite">
+    <div class="container mv-frame-outer">
+      <div class="mv-frame">
+        <div class="mv-split">
+          <div class="mv-left">
+            <div class="mv-left-inner">
+              <button type="button" class="mv-back" id="mv-back-btn">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                Volver al inicio
+              </button>
+
+              <div class="mv-badge-wrap">
+                <div class="editorial-badge" id="mv-badge">
+                  <span class="eb-icon green" id="mv-badge-icon"><i class="fa-solid fa-box"></i></span>
+                  <span id="mv-badge-label">Módulo</span>
+                </div>
+              </div>
+
+              <h1 class="mv-title" id="mv-title">Título del módulo</h1>
+              <p class="mv-desc" id="mv-desc">Descripción del módulo.</p>
+
+              <div class="editorial-actions">
+                <a class="btn dark lg" id="mv-primary-cta" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar sistema</a>
+                <a class="btn outline lg" id="mv-secondary-cta" href="#planes">Ver precios</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mv-right-wrap">
+            <div class="mv-right" id="mv-art-panel">
+              <!-- Populated dynamically by scripts/main.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal quick-nav icon strip (Fiscalbase style) -->
+        <div class="mv-icon-strip" role="navigation" aria-label="Módulos rápidos">
+          <button type="button" class="mv-strip-item" data-strip="facturacion"><i class="fa-solid fa-file-invoice"></i><span>Facturación</span></button>
+          <button type="button" class="mv-strip-item" data-strip="inventario"><i class="fa-solid fa-box"></i><span>Inventario</span></button>
+          <button type="button" class="mv-strip-item" data-strip="sucursales"><i class="fa-solid fa-store"></i><span>Sucursales</span></button>
+          <button type="button" class="mv-strip-item" data-strip="api"><i class="fa-solid fa-code"></i><span>API y Swagger</span></button>
+          <button type="button" class="mv-strip-item" data-strip="portal"><i class="fa-solid fa-folder-open"></i><span>Portal de clientes</span></button>
+          <button type="button" class="mv-strip-item" data-strip="pos"><i class="fa-solid fa-cash-register"></i><span>Punto de venta</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mv-details-band">
+      <div class="container">
+        <div class="mv-highlights" id="mv-highlights">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Step-by-step workflow section -->
+        <div class="mv-steps-wrap" id="mv-steps-wrap" hidden>
+          <div class="mv-section-head">
+            <p class="section-kicker" id="mv-steps-kicker">Cómo funciona</p>
+            <h2 id="mv-steps-title">Paso a paso en Logify</h2>
+          </div>
+          <div class="mv-steps-grid" id="mv-steps-grid"></div>
+        </div>
+
+        <!-- Extra highlight band (e.g. equipo / sucursales / historial) -->
+        <div class="mv-extra-band" id="mv-extra-band" hidden>
+          <div class="mv-extra-copy">
+            <h3 id="mv-extra-title"></h3>
+            <p id="mv-extra-desc"></p>
+          </div>
+          <div class="mv-extra-items" id="mv-extra-items"></div>
+        </div>
+
+        <!-- Module-specific FAQ -->
+        <div class="mv-faq-wrap" id="mv-faq-wrap" hidden>
+          <h3 class="mv-faq-title">Preguntas frecuentes</h3>
+          <div class="faq-list" id="mv-faq-list"></div>
+        </div>
+
+        <div class="mv-switcher">
+          <span class="mv-switcher-label">Explorar otros módulos:</span>
+          <div class="mv-pills" id="mv-pills">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="landing-main">
     <!-- Hero -->
     <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy fade-in-up">
-          <p class="pill">Gestión Inteligente</p>
-          <h1>Tu facturación y POS con <span class="accent">Logify</span></h1>
-          <p class="lead">Punto de venta, control de inventario y facturación electrónica autorizada por el SRI. Diseñado para optimizar la gestión de tu negocio de manera rápida y segura.</p>
-          <ul class="features">
-            <li>Facturación Electrónica SRI</li>
-            <li>Control de Inventario y Kardex</li>
-            <li>Soporte Técnico Especializado</li>
-            <li>Arquitectura Multitenant</li>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <a href="#planes" class="eyebrow-pill">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>Facturación electrónica autorizada por el SRI</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+
+          <h1>Facturación electrónica y <span class="text-accent">POS</span> en Ecuador</h1>
+          <p class="hero-lead">
+            Emite comprobantes al SRI en segundos, controla el inventario y Kardex de cada sucursal y conecta tu negocio por API REST. Todo en una sola plataforma en la nube.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">
+              Probar demo online
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a class="btn outline lg" href="#contacto">Cotizar ahora</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>+100</strong>
+              <span>negocios activos</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item">
+              <strong>100%</strong>
+              <span>en la nube</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item">
+              <strong>99.99%</strong>
+              <span>disponibilidad</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item">
+              <strong>SRI</strong>
+              <span>XAdES-BES nativo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Product Showcase -->
+        <div class="hero-showcase reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="Pantallas de Logify">
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-target="shot-dashboard">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-target="shot-ventas">
+              <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+              <span>Ventas POS</span>
+            </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-target="shot-productos">
+              <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+              <span>Productos</span>
+            </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-target="shot-kardex">
+              <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+              <span>Kardex</span>
+            </button>
+          </div>
+
+          <div class="app-frame">
+            <div class="app-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="chrome-url" id="showcase-url">app.logify.com/dashboard</div>
+              <div class="chrome-badge">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                En línea
+              </div>
+            </div>
+            <div class="app-viewport">
+              <img id="shot-dashboard" class="shot active" src="./assets/img/dashboard.png" alt="Panel de control Logify" data-url="app.logify.com/dashboard" />
+              <img id="shot-ventas" class="shot" src="./assets/img/ventas.png" alt="Ventas POS y facturación rápida Logify" data-url="app.logify.com/pos" />
+              <img id="shot-productos" class="shot" src="./assets/img/productos.png" alt="Catálogo de productos en Logify" data-url="app.logify.com/products" />
+              <img id="shot-kardex" class="shot" src="./assets/img/kardex.png" alt="Control de inventario Kardex en Logify" data-url="app.logify.com/inventory/kardex" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars Strip -->
+    <section class="pillars-strip">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <h3>Autorización instantánea</h3>
+            <p>Firma electrónica XAdES-BES y envío directo al SRI sin intermediarios lentos.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fa-solid fa-store"></i></div>
+          <div>
+            <h3>Multi-sucursal y Multi-RUC</h3>
+            <p>Controla uno o varios locales y razones sociales desde un único panel.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h3>API REST lista para integrar</h3>
+            <p>Conecta tu ERP, e-commerce o SaaS en PHP, Python, .NET o cualquier lenguaje.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Deep-Dive -->
+    <section id="producto" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Plataforma completa</p>
+          <h2>¿Cuánto vendió cada sucursal hoy?</h2>
+          <p class="section-lead">Módulos diseñados para locales físicos, emprendedores y empresas que necesitan rapidez en caja y control total del inventario.</p>
+        </div>
+
+        <div class="feature-rows">
+          <!-- Row 1 -->
+          <article class="feature-row reveal">
+            <div class="feature-copy">
+              <span class="feature-tag">Punto de venta</span>
+              <h3>Punto de venta con facturación electrónica</h3>
+              <p>Registra ventas en segundos, aplica descuentos, elige múltiples formas de pago y emite facturas autorizadas por el SRI sin cambiar de pantalla.</p>
+              <ul class="check-list">
+                <li><i class="fa-solid fa-check"></i> Emisión instantánea de facturas, notas y comprobantes</li>
+                <li><i class="fa-solid fa-check"></i> Búsqueda rápida de clientes por cédula o RUC</li>
+                <li><i class="fa-solid fa-check"></i> Cortes de caja y reportes diarios exportables</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-card">
+                <img src="./assets/img/ventas.png" alt="Módulo de Ventas POS de Logify" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2 -->
+          <article class="feature-row reverse reveal">
+            <div class="feature-copy">
+              <span class="feature-tag">Inventario y Kardex</span>
+              <h3>Inventario por sucursal en tiempo real</h3>
+              <p>Cada venta, compra o ajuste actualiza tu Kardex automáticamente. Identifica pérdidas, controla entradas y salidas, y recibe alertas de stock mínimo antes de quedarte sin mercadería.</p>
+              <ul class="check-list">
+                <li><i class="fa-solid fa-check"></i> Historial completo de movimientos (Kardex)</li>
+                <li><i class="fa-solid fa-check"></i> Valoración automática de inventario</li>
+                <li><i class="fa-solid fa-check"></i> Alertas de stock bajo por producto</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-card">
+                <img src="./assets/img/kardex.png" alt="Control de Inventario y Kardex de Logify" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 3 -->
+          <article class="feature-row reveal">
+            <div class="feature-copy">
+              <span class="feature-tag">Catálogo y precios</span>
+              <h3>Gestión de productos ágil y ordenada</h3>
+              <p>Organiza todo tu catálogo con códigos de barra, costos, precios de venta, categorías e impuestos configurables para facturar sin errores.</p>
+              <ul class="check-list">
+                <li><i class="fa-solid fa-check"></i> Soporte para lector de códigos de barra</li>
+                <li><i class="fa-solid fa-check"></i> Control de IVA y tarifas diferenciadas</li>
+                <li><i class="fa-solid fa-check"></i> Importación masiva de productos</li>
+              </ul>
+            </div>
+            <div class="feature-media">
+              <div class="media-card">
+                <img src="./assets/img/productos.png" alt="Catálogo de productos en Logify" loading="lazy" />
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Visual Editorial Highlight Sections (Inventario, Catálogo, Migración) -->
+        <div class="editorial-stack">
+          <!-- Inventario por sucursal -->
+          <article id="showcase-inventario" class="editorial-row reveal">
+            <div class="editorial-copy">
+              <div class="editorial-badge">
+                <span class="eb-icon green"><i class="fa-solid fa-box"></i></span>
+                <span>Inventario</span>
+              </div>
+              <h3>Control de inventario por sucursal</h3>
+              <p>Consulta cuántas unidades quedan en cada local. Registra conteos, ventas y traslados desde el mismo catálogo.</p>
+              <div class="editorial-actions">
+                <a class="btn dark lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar sistema</a>
+                <a class="btn outline lg" href="#planes">Ver precios</a>
+              </div>
+            </div>
+            <div class="art-canvas emerald-art">
+              <span class="geo-arc" aria-hidden="true"></span>
+              <span class="geo-wave" aria-hidden="true"></span>
+              <span class="geo-star" aria-hidden="true">✦</span>
+
+              <div class="flow-diagram">
+                <div class="flow-card-top">
+                  <div class="flow-title">
+                    <i class="fa-solid fa-cube"></i>
+                    <strong>Café molido</strong>
+                  </div>
+                  <small>24 unidades en total</small>
+                </div>
+
+                <div class="flow-line-v" aria-hidden="true"></div>
+
+                <div class="flow-pill-lime">
+                  <i class="fa-solid fa-truck"></i>
+                  <span>Traslado de 6</span>
+                </div>
+
+                <div class="flow-branches">
+                  <div class="branch-box">
+                    <div class="store-svg" aria-hidden="true">
+                      <div class="awning purple"></div>
+                      <div class="store-body"><span class="win"></span><span class="door"></span></div>
+                    </div>
+                    <div class="branch-label">
+                      <strong>Sucursal Norte</strong>
+                      <span>18 a 12 unidades</span>
+                    </div>
+                  </div>
+                  <div class="branch-box">
+                    <div class="store-svg" aria-hidden="true">
+                      <div class="awning lime"></div>
+                      <div class="store-body"><span class="win"></span><span class="door"></span></div>
+                    </div>
+                    <div class="branch-label">
+                      <strong>Sucursal Sur</strong>
+                      <span>6 a 12 unidades</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Catálogo con código de barras -->
+          <article id="showcase-catalogo" class="editorial-row reveal">
+            <div class="editorial-copy">
+              <div class="editorial-badge">
+                <span class="eb-icon green"><i class="fa-solid fa-barcode"></i></span>
+                <span>Catálogo</span>
+              </div>
+              <h3>Catálogo con código de barras</h3>
+              <p>Escanea el empaque. Si hay una coincidencia, revisa el nombre e imagen sugeridos, agrega el precio y guarda el producto.</p>
+              <div class="editorial-actions">
+                <a class="btn dark lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar sistema</a>
+                <a class="btn outline lg" href="#planes">Ver precios</a>
+              </div>
+            </div>
+            <div class="art-canvas emerald-art">
+              <div class="scanner-scene">
+                <div class="phone-mock">
+                  <div class="phone-notch"></div>
+                  <div class="scan-product">
+                    <div class="scan-tag">ECUADOR</div>
+                    <div class="scan-brand">CUMBRE</div>
+                    <div class="scan-sub">CACAO 70%</div>
+                    <div class="barcode-overlay">
+                      <div class="bars" aria-hidden="true"></div>
+                      <span>2 000000 730011</span>
+                    </div>
+                  </div>
+                  <div class="phone-hint">Escanea cada producto de tu percha</div>
+                  <div class="phone-btn-mock"><i class="fa-solid fa-keyboard"></i> Escribir código</div>
+                </div>
+                <div class="scanner-caption">
+                  <strong>Escanea el código</strong>
+                  <div class="dots-indicator" aria-hidden="true">
+                    <span class="active"></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Migración -->
+          <article id="showcase-migracion" class="editorial-row reveal">
+            <div class="editorial-copy">
+              <div class="editorial-badge">
+                <span class="eb-icon blue"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                <span>Migración</span>
+              </div>
+              <h3>Cambia de facturador sin perder tu historial</h3>
+              <p>Un experto te ayuda a extraer tus facturas, clientes, productos y existencias del sistema actual. Recibe los archivos listos para importar o hazlo con nosotros en una llamada.</p>
+              <div class="editorial-actions">
+                <a class="btn dark lg" href="#contacto">Pedir ayuda</a>
+                <a class="btn outline lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar sistema</a>
+              </div>
+            </div>
+            <div class="art-canvas emerald-art">
+              <span class="geo-arc" aria-hidden="true"></span>
+              <span class="geo-wave" aria-hidden="true"></span>
+              <span class="geo-star" aria-hidden="true">✦</span>
+
+              <div class="migration-diagram">
+                <div class="mig-sources">
+                  <div class="mig-chip"><i class="fa-solid fa-file-code"></i> XML</div>
+                  <div class="mig-chip"><i class="fa-solid fa-users"></i> Clientes</div>
+                  <div class="mig-chip"><i class="fa-solid fa-barcode"></i> Catálogo</div>
+                </div>
+                <div class="mig-connector" aria-hidden="true"></div>
+                <div class="mig-hub">
+                  <img src="./assets/img/logo.jpeg" alt="Logify" />
+                </div>
+                <div class="mig-connector" aria-hidden="true"></div>
+                <div class="mig-result">
+                  <div class="mig-res-title"><i class="fa-solid fa-box-archive"></i> Historial</div>
+                  <ul>
+                    <li><i class="fa-regular fa-circle-check"></i> Facturas</li>
+                    <li><i class="fa-regular fa-circle-check"></i> Contactos</li>
+                    <li><i class="fa-regular fa-circle-check"></i> Productos</li>
+                  </ul>
+                  <div class="mig-done">Importado</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Complete Logify Modules Directory (VENTAS & FACTURACIÓN) -->
+        <div id="modulos" class="modules-directory reveal">
+          <div class="modules-head">
+            <p class="section-kicker">Todo lo que incluye Logify</p>
+            <h3>Cada módulo diseñado para tu operación diaria</h3>
+            <p class="section-lead">Explora todas las herramientas de Ventas y Facturación Electrónica incluidas en tu plan mensual.</p>
+          </div>
+
+          <div class="directory-group">
+            <div class="directory-label">
+              <i class="fa-solid fa-store" aria-hidden="true"></i>
+              <span>VENTAS Y OPERACIÓN</span>
+            </div>
+            <div class="dir-grid">
+              <article id="mod-pos" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-cash-register"></i></div>
+                <h3>Punto de venta</h3>
+                <p>Cobra rápido en locales físicos, busca clientes por cédula o RUC, aplica descuentos y emite comprobantes al instante.</p>
+              </article>
+              <article id="mod-compras" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>Compras</h3>
+                <p>Gestiona proveedores, registra facturas de compra e ingresa mercadería automáticamente actualizando tu inventario y costos.</p>
+              </article>
+              <article id="mod-sucursales" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-building"></i></div>
+                <h3>Sucursales</h3>
+                <p>Administra matriz y locales independientes ($36 matriz + $25 c/u adicional) con usuarios y comprobantes ilimitados.</p>
+              </article>
+              <article id="mod-cierre" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-vault"></i></div>
+                <h3>Cierre de caja</h3>
+                <p>Registra aperturas, arqueos y movimientos de turno desglosados por efectivo, tarjeta, transferencia y crédito.</p>
+              </article>
+              <article id="mod-proformas" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-file-signature"></i></div>
+                <h3>Proformas y cobros</h3>
+                <p>Crea cotizaciones profesionales en segundos, controla saldos pendientes y convierte proformas a factura en un clic.</p>
+              </article>
+              <article id="mod-dashboard" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Dashboard administrativo</h3>
+                <p>Supervisa ventas, compras, comprobantes emitidos y productos más vendidos por sucursal con reportes en tiempo real.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="directory-group">
+            <div class="directory-label">
+              <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+              <span>FACTURACIÓN ELECTRÓNICA SRI</span>
+            </div>
+            <div class="dir-grid">
+              <article id="mod-facturacion" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Facturación electrónica</h3>
+                <p>Emisión y autorización directa ante el SRI con firma electrónica XAdES-BES desde la web o cualquier dispositivo.</p>
+              </article>
+              <article id="mod-comprobantes" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                <h3>Comprobantes</h3>
+                <p>Genera facturas, notas de crédito, notas de débito, retenciones, guías de remisión y liquidaciones de compra.</p>
+              </article>
+              <article id="mod-portal" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-globe"></i></div>
+                <h3>Portal de clientes</h3>
+                <p>Tus clientes pueden consultar y descargar sus RIDE (PDF) y XML históricos en cualquier momento sin escribirte.</p>
+              </article>
+              <article id="mod-ats" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-folder-open"></i></div>
+                <h3>Recibidos y ATS</h3>
+                <p>Centraliza comprobantes recibidos de proveedores y agiliza la preparación del Anexo Transaccional Simplificado.</p>
+              </article>
+              <article id="mod-descarga" class="sol-card">
+                <div class="sol-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                <h3>Descarga masiva</h3>
+                <p>Exporta en segundos lotes completos de comprobantes emitidos y recibidos en XML y PDF por rango de fechas.</p>
+              </article>
+              <article id="mod-contable" class="sol-card sol-soon">
+                <div class="sol-icon"><i class="fa-solid fa-calculator"></i></div>
+                <h3>Sistema Contable <span class="badge-soon">próximamente</span></h3>
+                <p>Próxima integración con plan de cuentas, asientos automáticos desde ventas/compras y estados financieros.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developers / API Section -->
+    <section id="desarrolladores" class="section section-muted">
+      <div class="container dev-grid">
+        <div class="dev-copy reveal">
+          <p class="section-kicker">API de facturación electrónica · NexusFact</p>
+          <h2>Conecta tu tienda o ERP por REST en minutos</h2>
+          <p class="section-lead">Envía tu pedido en JSON y NexusFact genera, firma y envía el XML al SRI. Recibe el estado de autorización, clave de acceso, XML y RIDE sin preocuparte por secuenciales duplicados ni reintentos.</p>
+
+          <ul class="dev-features">
+            <li>
+              <i class="fa-solid fa-layer-group"></i>
+              <div>
+                <strong>Dos cajas, una sola secuencia</strong>
+                <span>Asignación segura de secuenciales por punto de emisión, firma XAdES-BES y control de idempotencia.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-book-open"></i>
+              <div>
+                <strong>Documentación pública en Swagger</strong>
+                <span>Explora endpoints, esquemas JSON y prueba la API directamente desde Swagger sin esperar cotizaciones.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-building"></i>
+              <div>
+                <strong>Multi-RUC y respuesta automatizada</strong>
+                <span>Emite comprobantes para una o varias empresas y recibe XML, RIDE PDF y estado SRI en cada solicitud.</span>
+              </div>
+            </li>
           </ul>
-          <div class="actions">
-            <a class="btn primary" href="https://logify.nexusfact.com/login.php" target="_blank">Probar Demo Online</a>
-            <a class="btn ghost" href="#contacto">Cotizar ahora</a>
-          </div>
-          <div class="stats">
-            <div class="stat"><strong>+100</strong><span>clientes</span></div>
-            <div class="stat"><strong>100%</strong><span>en la nube</span></div>
-            <div class="stat"><strong>99.99%</strong><span>disponibilidad</span></div>
+
+          <div class="dev-actions">
+            <a class="btn primary" href="https://api.nexusfact.com/swagger/" target="_blank" rel="noopener">
+              Abrir Swagger API
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a class="btn outline" href="#contacto">Solicitar credenciales</a>
           </div>
         </div>
-        <div class="hero-media fade-in-up">
-          <div class="browser-frame">
-            <div class="browser-header">
-              <div class="browser-dots">
-                <span class="browser-dot red"></span>
-                <span class="browser-dot yellow"></span>
-                <span class="browser-dot green"></span>
-              </div>
-              <div class="browser-address">app.logify.com/dashboard</div>
+
+        <div class="code-panel reveal" aria-label="Ejemplo de código API Logify">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist">
+              <button class="code-tab active" role="tab" aria-selected="true" data-lang="curl">cURL</button>
+              <button class="code-tab" role="tab" aria-selected="false" data-lang="php">PHP</button>
+              <button class="code-tab" role="tab" aria-selected="false" data-lang="json">JSON</button>
             </div>
-            <div class="browser-content">
-              <img src="./assets/img/dashboard.png" alt="Panel de control Logify"/>
-            </div>
+            <button class="copy-btn" id="copy-code" type="button" title="Copiar código">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar</span>
+            </button>
           </div>
+          <pre class="code-body"><code id="code-curl" class="code-block active"><span class="tok-kw">curl</span> -X POST https://api.nexusfact.com/v1/facturas \
+  -H <span class="tok-str">"Authorization: Bearer YOUR_API_KEY"</span> \
+  -H <span class="tok-str">"Content-Type: application/json"</span> \
+  -d <span class="tok-str">'{
+    "ruc_emisor": "0999999999001",
+    "cliente": {
+      "identificacion": "0912345678",
+      "razon_social": "Consumidor Demo",
+      "email": "cliente@empresa.com"
+    },
+    "items": [
+      { "codigo": "PRD-01", "cantidad": 2, "precio": 15.00 }
+    ]
+  }'</span></code><code id="code-php" class="code-block"><span class="tok-kw">&lt;?php</span>
+<span class="tok-var">$ch</span> = <span class="tok-fn">curl_init</span>(<span class="tok-str">'https://api.nexusfact.com/v1/facturas'</span>);
+
+<span class="tok-fn">curl_setopt_array</span>(<span class="tok-var">$ch</span>, [
+  CURLOPT_POST =&gt; <span class="tok-kw">true</span>,
+  CURLOPT_RETURNTRANSFER =&gt; <span class="tok-kw">true</span>,
+  CURLOPT_HTTPHEADER =&gt; [
+    <span class="tok-str">'Authorization: Bearer YOUR_API_KEY'</span>,
+    <span class="tok-str">'Content-Type: application/json'</span>,
+  ],
+  CURLOPT_POSTFIELDS =&gt; <span class="tok-fn">json_encode</span>([
+    <span class="tok-str">'ruc_emisor'</span> =&gt; <span class="tok-str">'0999999999001'</span>,
+    <span class="tok-str">'items'</span> =&gt; [[<span class="tok-str">'codigo'</span> =&gt; <span class="tok-str">'PRD-01'</span>, <span class="tok-str">'cantidad'</span> =&gt; <span class="tok-num">2</span>, <span class="tok-str">'precio'</span> =&gt; <span class="tok-num">15.00</span>]],
+  ]),
+]);
+
+<span class="tok-var">$response</span> = <span class="tok-fn">curl_exec</span>(<span class="tok-var">$ch</span>);</code><code id="code-json" class="code-block">{
+  <span class="tok-key">"estado"</span>: <span class="tok-str">"AUTORIZADO"</span>,
+  <span class="tok-key">"clave_acceso"</span>: <span class="tok-str">"281220260109999999990012001001000000142..."</span>,
+  <span class="tok-key">"numero_autorizacion"</span>: <span class="tok-str">"281220260109999999990012001..."</span>,
+  <span class="tok-key">"total"</span>: <span class="tok-num">34.50</span>,
+  <span class="tok-key">"xml_url"</span>: <span class="tok-str">"https://api.nexusfact.com/xml/142.xml"</span>,
+  <span class="tok-key">"ride_url"</span>: <span class="tok-str">"https://api.nexusfact.com/pdf/142.pdf"</span>
+}</code></pre>
         </div>
       </div>
     </section>
-    
-    <!-- Soluciones: Sistemas, POS, SCM -->
-    <section id="soluciones" class="section alt fade-in-up">
+
+    <!-- Pricing Section -->
+    <section id="planes" class="section">
       <div class="container">
-        <h2>Soluciones</h2>
-        <p class="section-lead">Paquetes listos para operar y adaptables a tu negocio.</p>
-        <div class="cards grid-3">
-          <article class="card interactive" id="card-api">
-            <div class="icon">⚡</div>
-            <h3>API Facturación</h3>
-            <p>Integración nativa en PHP para desarrolladores, SaaS y ERPs con latencia optimizada.</p>
-            <div class="chips">
-              <span class="chip">Pura API (PHP)</span>
-              <span class="chip">REST / JSON</span>
-              <span class="chip">Multi-RUC</span>
+        <div class="section-head center reveal">
+          <p class="section-kicker">Precios simples y transparentes</p>
+          <h2>Un solo plan con todo ilimitado</h2>
+          <p class="section-lead">Sin límites de comprobantes ni de usuarios. Paga solo <strong>$36 al mes</strong> por tu matriz y <strong>+$25 al mes</strong> por cada sucursal adicional.</p>
+        </div>
+
+        <div class="pricing-grid pricing-3 reveal">
+          <!-- Plan Principal -->
+          <article class="plan-card featured">
+            <span class="plan-badge">Plan completo</span>
+            <div class="plan-top">
+              <h3>Logify Mensual</h3>
+              <p class="plan-desc">Todo incluido · 1 sucursal (matriz)</p>
             </div>
-            <div style="margin-top: 15px;">
-              <a href="https://api.nexusfact.com/docs/manual_usuario.html" target="_blank" class="btn ghost small manual-btn">📖 Ver Documentación</a>
+            <div class="plan-price">
+              <span class="currency">$</span>36<span class="period">/mes</span>
             </div>
+            <a class="btn primary full" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Ingresar / Empezar</a>
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> <strong>Comprobantes ilimitados</strong> (SRI)</li>
+              <li><i class="fa-solid fa-check"></i> <strong>Usuarios ilimitados</strong> y roles</li>
+              <li><i class="fa-solid fa-check"></i> Inventario, Kardex y catálogo</li>
+              <li><i class="fa-solid fa-check"></i> Compras y proveedores</li>
+              <li><i class="fa-solid fa-check"></i> Ventas (POS) y caja</li>
+              <li><i class="fa-solid fa-check"></i> Dashboard administrativo y reportes</li>
+              <li><i class="fa-solid fa-check"></i> Firma electrónica XAdES-BES</li>
+            </ul>
           </article>
-          <article class="card">
-            <div class="icon">🧾</div>
-            <h3>Punto de Venta (POS)</h3>
-            <p>Sistema completo para locales físicos: inventario, cajas, cortes y ventas rápidas.</p>
-            <div class="chips">
-              <span class="chip">Inventario</span>
-              <span class="chip">Cajas</span>
-              <span class="chip">Reportes</span>
+
+          <!-- Sucursal adicional + Calculadora -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3>Sucursal adicional</h3>
+              <p class="plan-desc">Crece cuando tu negocio lo necesite</p>
             </div>
+            <div class="plan-price">
+              <span class="from">+</span><span class="currency">$</span>25<span class="period">/mes c/u</span>
+            </div>
+
+            <div class="branch-calc" aria-label="Calculadora de sucursales">
+              <div class="calc-row">
+                <span>¿Cuántas sucursales tienes?</span>
+                <div class="calc-stepper">
+                  <button type="button" id="branch-dec" aria-label="Quitar sucursal">−</button>
+                  <strong id="branch-count">1</strong>
+                  <button type="button" id="branch-inc" aria-label="Agregar sucursal">+</button>
+                </div>
+              </div>
+              <div class="calc-total">
+                <span id="branch-breakdown">$36 matriz</span>
+                <strong id="branch-total">$36<span>/mes</span></strong>
+              </div>
+            </div>
+
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> Mismos módulos completos</li>
+              <li><i class="fa-solid fa-check"></i> Inventario y caja independiente</li>
+              <li><i class="fa-solid fa-check"></i> Usuarios y comprobantes ilimitados</li>
+              <li><i class="fa-solid fa-check"></i> Consolidado en el dashboard principal</li>
+            </ul>
           </article>
-          <article class="card">
-            <div class="icon">💻</div>
-            <h3>Solo Facturador</h3>
-            <p>Portal web simplificado para emitir facturas, retenciones y guías sin complicaciones.</p>
-            <div class="chips">
-              <span class="chip">Web Portal</span>
-              <span class="chip">Firma digital</span>
-              <span class="chip">Económico</span>
+
+          <!-- API / Integraciones -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3>API / A medida</h3>
+              <p class="plan-desc">Para desarrolladores, SaaS y ERPs</p>
             </div>
+            <div class="plan-price">
+              <span style="font-size: 28px;">A medida</span>
+            </div>
+            <a class="btn outline full" href="#contacto">Solicitar cotización</a>
+            <ul class="plan-list">
+              <li><i class="fa-solid fa-check"></i> API REST / JSON documentada</li>
+              <li><i class="fa-solid fa-check"></i> Emisión y autorización SRI</li>
+              <li><i class="fa-solid fa-check"></i> Soporte Multi-RUC</li>
+              <li><i class="fa-solid fa-check"></i> XML y RIDE automatizados</li>
+              <li><i class="fa-solid fa-check"></i> Acompañamiento técnico directo</li>
+            </ul>
           </article>
         </div>
-        <div class="actions" style="margin-top:18px">
-          <a class="btn primary" href="#contacto">Solicitar demo</a>
-          <a class="btn ghost" href="#contacto">Preguntar por precios</a>
+
+        <!-- Detailed comparison table toggle -->
+        <div class="compare-wrap reveal">
+          <button type="button" class="btn ghost sm" id="toggle-compare" aria-expanded="false" aria-controls="compare-table-panel">
+            Ver ejemplo de costos por sucursales
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+
+          <div id="compare-table-panel" class="compare-panel" hidden>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Sucursales</th>
+                    <th>Detalle</th>
+                    <th class="col-featured">Total mensual</th>
+                    <th>Comprobantes</th>
+                    <th>Usuarios</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1 sucursal</strong></td>
+                    <td>Matriz ($36)</td>
+                    <td class="col-featured"><strong>$36 / mes</strong></td>
+                    <td>Ilimitados</td>
+                    <td>Ilimitados</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2 sucursales</strong></td>
+                    <td>Matriz ($36) + 1 adicional ($25)</td>
+                    <td class="col-featured"><strong>$61 / mes</strong></td>
+                    <td>Ilimitados</td>
+                    <td>Ilimitados</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3 sucursales</strong></td>
+                    <td>Matriz ($36) + 2 adicionales ($50)</td>
+                    <td class="col-featured"><strong>$86 / mes</strong></td>
+                    <td>Ilimitados</td>
+                    <td>Ilimitados</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4 sucursales</strong></td>
+                    <td>Matriz ($36) + 3 adicionales ($75)</td>
+                    <td class="col-featured"><strong>$111 / mes</strong></td>
+                    <td>Ilimitados</td>
+                    <td>Ilimitados</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Vista Previa del Sistema / Galería Interactiva -->
-    <section id="galeria" class="section fade-in-up">
+    <!-- Architecture, Services & Tech Stack -->
+    <section id="arquitectura" class="section section-muted">
       <div class="container">
-        <div style="text-align: center; margin-bottom: 40px;">
-          <p class="pill">Tu negocio en pantalla</p>
-          <h2 style="margin-top: 10px;">Explora la interfaz de <span class="accent">Logify</span></h2>
-          <p class="section-lead">Pantallas reales de nuestra plataforma diseñadas para facilitar tu día a día.</p>
+        <div class="section-head reveal">
+          <p class="section-kicker">Sobre Logify</p>
+          <h2>Infraestructura moderna pensada para crecer</h2>
+          <p class="section-lead">Construido en Guayaquil desde 2025 para simplificar la operación de emprendedores, comercios y desarrolladores en todo Ecuador.</p>
         </div>
 
-        <div class="gallery-tabs">
-          <button class="gallery-tab active" data-target="gallery-dashboard">Dashboard</button>
-          <button class="gallery-tab" data-target="gallery-ventas">Ventas POS</button>
-          <button class="gallery-tab" data-target="gallery-productos">Productos</button>
-          <button class="gallery-tab" data-target="gallery-kardex">Inventario (Kardex)</button>
-        </div>
-
-        <div class="gallery-content">
-          <div id="gallery-dashboard" class="gallery-panel active">
-            <div class="gallery-grid">
-              <div class="gallery-image-container browser-frame">
-                <div class="browser-header">
-                  <div class="browser-dots">
-                    <span class="browser-dot red"></span>
-                    <span class="browser-dot yellow"></span>
-                    <span class="browser-dot green"></span>
-                  </div>
-                  <div class="browser-address">app.logify.com/dashboard</div>
-                </div>
-                <div class="browser-content">
-                  <img src="./assets/img/dashboard.png" alt="Panel de control Logify" />
-                </div>
-              </div>
-              <div class="gallery-description">
-                <h3>Panel de Control Integrado</h3>
-                <p>Visualiza en tiempo real el rendimiento de tu negocio. Accede a métricas de ventas diarias, comprobantes emitidos, gráficos de crecimiento y alertas de stock desde un único lugar accesible en la nube.</p>
-                <ul class="features">
-                  <li>Indicadores en tiempo real</li>
-                  <li>Gráficos dinámicos de ventas</li>
-                  <li>Accesible desde móvil y desktop</li>
-                </ul>
-              </div>
+        <div class="bento-grid reveal">
+          <div class="bento-card span-2">
+            <div class="bento-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3>Arquitectura Multitenant (Multi-inquilino)</h3>
+            <p>Múltiples empresas operan en entornos aislados y seguros dentro de una base centralizada. Cada negocio tiene sus propios datos, configuración y usuarios, con actualizaciones automáticas para todos y alto rendimiento.</p>
+            <div class="bento-stats">
+              <div><strong>2025</strong><span>Lanzamiento</span></div>
+              <div><strong>Guayaquil</strong><span>Sede central</span></div>
+              <div><strong>Nube + SRI</strong><span>Infraestructura</span></div>
             </div>
           </div>
 
-          <div id="gallery-ventas" class="gallery-panel">
-            <div class="gallery-grid">
-              <div class="gallery-image-container browser-frame">
-                <div class="browser-header">
-                  <div class="browser-dots">
-                    <span class="browser-dot red"></span>
-                    <span class="browser-dot yellow"></span>
-                    <span class="browser-dot green"></span>
-                  </div>
-                  <div class="browser-address">app.logify.com/pos</div>
-                </div>
-                <div class="browser-content">
-                  <img src="./assets/img/ventas.png" alt="Ventas y facturación rápida Logify" />
-                </div>
-              </div>
-              <div class="gallery-description">
-                <h3>Facturación y Ventas POS</h3>
-                <p>Agiliza la atención al cliente con nuestro módulo de ventas rápidas. Registra transacciones en segundos, emite comprobantes autorizados directamente por el SRI y gestiona los métodos de pago fácilmente.</p>
-                <ul class="features">
-                  <li>Emisión instantánea</li>
-                  <li>Búsqueda rápida de clientes</li>
-                  <li>Múltiples formas de pago</li>
-                </ul>
-              </div>
-            </div>
+          <div class="bento-card">
+            <div class="bento-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3>Desarrollo a medida</h3>
+            <p>Web apps, dashboards, apps móviles (React Native / Flutter), automatizaciones e integraciones con pasarelas de pago y ERPs.</p>
           </div>
 
-          <div id="gallery-productos" class="gallery-panel">
-            <div class="gallery-grid">
-              <div class="gallery-image-container browser-frame">
-                <div class="browser-header">
-                  <div class="browser-dots">
-                    <span class="browser-dot red"></span>
-                    <span class="browser-dot yellow"></span>
-                    <span class="browser-dot green"></span>
-                  </div>
-                  <div class="browser-address">app.logify.com/products</div>
-                </div>
-                <div class="browser-content">
-                  <img src="./assets/img/productos.png" alt="Gestión de productos en Logify" />
-                </div>
-              </div>
-              <div class="gallery-description">
-                <h3>Catálogo de Productos</h3>
-                <p>Administra tu catálogo con facilidad. Define precios de venta, costos, códigos de barra, categorías y niveles mínimos de stock. Configura impuestos y descripciones personalizadas de manera organizada.</p>
-                <ul class="features">
-                  <li>Códigos de barras</li>
-                  <li>Control de precios e IVA</li>
-                  <li>Importación masiva</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div id="gallery-kardex" class="gallery-panel">
-            <div class="gallery-grid">
-              <div class="gallery-image-container browser-frame">
-                <div class="browser-header">
-                  <div class="browser-dots">
-                    <span class="browser-dot red"></span>
-                    <span class="browser-dot yellow"></span>
-                    <span class="browser-dot green"></span>
-                  </div>
-                  <div class="browser-address">app.logify.com/inventory/kardex</div>
-                </div>
-                <div class="browser-content">
-                  <img src="./assets/img/kardex.png" alt="Control de Inventario Kardex en Logify" />
-                </div>
-              </div>
-              <div class="gallery-description">
-                <h3>Kardex y Control de Stock</h3>
-                <p>Mantén un registro impecable de cada entrada y salida de mercancía. Nuestro sistema Kardex documenta cada movimiento de inventario automáticamente, ayudándote a prevenir pérdidas e inconsistencias.</p>
-                <ul class="features">
-                  <li>Historial de movimientos</li>
-                  <li>Valoración de inventario</li>
-                  <li>Reporte de stock mínimo</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- API Comparison Section (Detailed) -->
-    <section id="api-details" class="api-comparison-section">
-      <div class="page-compare">
-        <!-- Header -->
-        <div class="compare-header">
-          <div class="compare-header-label">Comparación de mercado — Ecuador 2025</div>
-          <h2>Plataformas de <em>Facturación</em><br>¿Cuál te conviene?</h2>
-          <p>Precio · Funcionalidades · Límites · Tecnología · Modelo de negocio</p>
-        </div>
-
-        <div class="note-banner">
-          <span>NOTA:</span>
-          Precios obtenidos de sitios oficiales (feb 2025). Todos los planes incluyen autorización SRI.
-        </div>
-
-        <!-- Main comparison table -->
-        <div style="overflow-x: auto;">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th style="width: 200px;">Características</th>
-                <th class="col-us">
-                  <div class="col-us-wrapper">
-                    <div class="col-name">Plan Básico</div>
-                    <div style="font-size:9px;color:rgba(0,212,255,0.5);margin-top:2px;">Emprendedores / RIMPE</div>
-                  </div>
-                </th>
-                <th class="col-us">
-                  <div class="col-us-wrapper">
-                    <div class="col-name">Plan Profesional</div>
-                    <div style="font-size:9px;color:rgba(0,212,255,0.5);margin-top:2px;">PYMES / Negocios</div>
-                  </div>
-                </th>
-                <th class="col-us">
-                  <div class="col-name">Corporativo</div>
-                  <div style="font-size:9px;color:rgba(0,212,255,0.5);margin-top:2px;">Multiempresa</div>
-                </th>
-                <th class="col-us">
-                  <div class="col-name">Prepago</div>
-                  <div style="font-size:9px;color:rgba(0,212,255,0.5);margin-top:2px;">Por Créditos</div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="cat-row"><td colspan="5">💰 Inversión y Alcance</td></tr>
-              <tr>
-                <td>Precio Mensual</td>
-                <td class="us-cell"><div class="price-main price-brand"><span class="currency">$</span>10</div></td>
-                <td class="us-cell"><div class="price-main price-brand"><span class="currency">$</span>25</div></td>
-                <td class="us-cell"><div class="price-main price-brand"><span class="currency">$</span>60</div></td>
-                <td class="us-cell"><div style="font-size:12px;">Desde $15</div></td>
-              </tr>
-              <tr>
-                <td>Comprobantes</td>
-                <td class="us-cell">Hasta 150 / mes</td>
-                <td class="us-cell good">Ilimitados</td>
-                <td class="us-cell good">Ilimitados</td>
-                <td class="us-cell">100 a 1000 docs</td>
-              </tr>
-              <tr>
-                <td>Perfil de Usuario</td>
-                <td class="us-cell" style="font-size:11px; line-height:1.4;">Tiendas pequeñas, médicos, abogados, independientes.</td>
-                <td class="us-cell" style="font-size:11px; line-height:1.4;">Ferreterías, restaurantes, negocios con flujo constante.</td>
-                <td class="us-cell" style="font-size:11px; line-height:1.4;">Empresas con varias sucursales o grupos económicos.</td>
-                <td class="us-cell" style="font-size:11px; line-height:1.4;">Usuarios que no desean compromisos mensuales.</td>
-              </tr>
-              
-              <tr class="cat-row"><td colspan="5">⚙️ Capacidades</td></tr>
-              <tr>
-                <td>Gestión Multi-RUC</td>
-                <td class="us-cell"><span class="no">✗</span></td>
-                <td class="us-cell"><span class="no">✗</span></td>
-                <td class="us-cell good"><span class="yes">✓ Hasta 5 empresas</span></td>
-                <td class="us-cell"><span class="no">✗</span></td>
-              </tr>
-              <tr>
-                <td>Sucursales</td>
-                <td class="us-cell">1 Sucursal</td>
-                <td class="us-cell">Múltiples (1 RUC)</td>
-                <td class="us-cell good">Múltiples (5 RUCs)</td>
-                <td class="us-cell">1 Sucursal</td>
-              </tr>
-              <tr>
-                <td>API REST / JSON</td>
-                <td class="us-cell"><span class="yes">✓</span></td>
-                <td class="us-cell"><span class="yes">✓</span></td>
-                <td class="us-cell"><span class="yes">✓</span></td>
-                <td class="us-cell"><span class="yes">✓</span></td>
-              </tr>
-
-              <tr class="cat-row"><td colspan="5">📊 Detalles de Prepago (Créditos)</td></tr>
-              <tr>
-                <td>Paquetes</td>
-                <td class="us-cell">—</td>
-                <td class="us-cell">—</td>
-                <td class="us-cell">—</td>
-                <td class="us-cell us-cell-last" style="font-size:11px; text-align: left; padding: 15px;">
-                    • 100 docs: $15 ($0.15 c/u)<br>
-                    • 500 docs: $50 ($0.10 c/u)<br>
-                    • 1000 docs: $70 ($0.07 c/u)
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="section-compare-title">Detalles de nuestros paquetes</div>
-        <div class="insights-grid" style="grid-template-columns: repeat(3, 1fr);">
-          <div class="insight-card">
-            <div class="insight-title">Plan Profesional <em>(PYMES)</em></div>
-            <div class="insight-body">
-              <strong>$25 mensuales</strong><br>
-              Comprobantes ilimitados.<br>
-              Para ferreterías, restaurantes y negocios con flujo constante.
-            </div>
-          </div>
-          <div class="insight-card hot">
-            <div class="insight-title">Plan Corporativo <em>(Multiempresa)</em></div>
-            <div class="insight-body">
-              <strong>$60 mensuales</strong><br>
-              Comprobantes ilimitados.<br>
-              Gestión de hasta 5 empresas o sucursales (RUCs) independientes.
-            </div>
-          </div>
-          <div class="insight-card">
-            <div class="insight-title">Modelo por <em>Créditos</em></div>
-            <div class="insight-body">
-              <strong>Sin mensualidades</strong><br>
-              100 docs: $15 ($0.15/u)<br>
-              500 docs: $50 ($0.10/u)<br>
-              1000 docs: $70 ($0.07/u)
-            </div>
-          </div>
-        </div>
-
-        <div class="cta-compare">
-          <div class="cta-text">
-            <h3 style="margin: 0 0 5px 0;">¿Listo para integrar nuestra <em>API PHP</em>?</h3>
-            <p style="font-size:12px; margin: 0; opacity: 0.7;">REST API · XAdES-BES · SRI Ecuador · 100% PHP</p>
-          </div>
-          <div class="actions" style="margin: 0;">
-            <a href="http://76.13.124.41/docs/manual_usuario.html" target="_blank" class="btn ghost">Manual Técnico</a>
-            <a href="#contacto" class="btn primary">Empezar gratis →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servicios -->
-    <section id="servicios" class="section fade-in-up">
-      <div class="container">
-        <h2>Servicios</h2>
-        <p class="section-lead">Soluciones end‑to‑end para lanzar y escalar productos digitales.</p>
-        <div class="cards grid-4">
-          <article class="card">
-            <div class="icon">▦</div>
-            <h3>Web Apps & Dashboards</h3>
-            <p>React / Vue, APIs REST, autenticación, roles, paneles y reportes en tiempo real.</p>
-          </article>
-          <article class="card">
-            <div class="icon">✦</div>
-            <h3>Apps móviles</h3>
-            <p>iOS/Android con React Native o Ionic. Publicación en stores y analítica.</p>
-          </article>
-          <article class="card">
-            <div class="icon">≡</div>
-            <h3>Automatización & Integraciones</h3>
-            <p>Bots, cron jobs, facturación electrónica, pasarelas de pago y ERP.</p>
-          </article>
-          <article class="card">
-            <div class="icon">▭</div>
-            <h3>Diseño UI · UX</h3>
-            <p>Branding, prototipos de alta fidelidad y sistemas de diseño.</p>
-          </article>
-          <!-- <article class="card">
-            <div class="icon">λ</div>
-            <h3>Data & Analytics</h3>
-            <p>Dashboards, ETL, métricas de producto y decisiones basadas en datos.</p>
-          </article>
-          <article class="card">
-            <div class="icon">＋</div>
-            <h3>Soporte & Escalado</h3>
-            <p>Infra Docker, CI/CD, monitoreo, seguridad y rendimiento.</p>
-          </article> -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Tecnologías -->
-    <section id="tecnologias" class="section alt fade-in-up">
-      <div class="container">
-        <h2>Tecnologías</h2>
-        <div class="tech-grid">
-          <div class="tech-card">
-            <h4>Frontend</h4>
-            <div class="chips">
+          <div class="bento-card">
+            <h3>Frontend</h3>
+            <div class="chip-group">
               <span class="chip">React</span>
               <span class="chip">Flutter</span>
-              <span class="chip">C# Windows Forms</span>
+              <span class="chip">C# WinForms</span>
               <span class="chip">TailwindCSS</span>
             </div>
           </div>
-          <div class="tech-card">
-            <h4>Backend</h4>
-            <div class="chips">
+
+          <div class="bento-card">
+            <h3>Backend</h3>
+            <div class="chip-group">
               <span class="chip">.NET C#</span>
               <span class="chip">Python</span>
               <span class="chip">Golang</span>
+              <span class="chip">PHP API</span>
             </div>
           </div>
-          <div class="tech-card">
-            <h4>Integraciones </h4>
-            <div class="chips">
-              <span class="chip">REST</span>
+
+          <div class="bento-card">
+            <h3>Integraciones</h3>
+            <div class="chip-group">
+              <span class="chip">REST / JSON</span>
               <span class="chip">Webhooks</span>
               <span class="chip">Pasarelas de pago</span>
-              <span class="chip">Automatización</span>
+              <span class="chip">SRI XAdES-BES</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Historia / Por qué -->
-    <section id="por-que" class="section fade-in-up">
-      <div class="container why-grid">
-        <div>
-          <p class="pill">Sobre nosotros</p>
-          <h2>El poder detrás de <span class="accent">Logify</span></h2>
-          <p>Logify es la plataforma integral de facturación electrónica y control de inventarios creada para simplificar la vida de emprendedores y empresas. Automatizamos tus procesos con tecnología de punta y soporte continuo.</p>
-          <p>Nuestra misión es hacer que facturar y gestionar tu stock sea simple, rápido y libre de complicaciones.</p>
-
-          <div style="margin: 20px 0; padding: 20px; border-radius: 12px; background: rgba(0, 212, 255, 0.05); border: 1px solid rgba(0, 212, 255, 0.15);">
-            <h4 style="margin: 0 0 8px 0; color: var(--brand-text); display: flex; align-items: center; gap: 8px;">
-              <span>🌐</span> Arquitectura Multitenant (Multi-inquilino)
-            </h4>
-            <p style="margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5;">
-              Logify está construido sobre una infraestructura <strong>Multitenant</strong>. Esto significa que múltiples empresas (inquilinos) operan en instancias aisladas y totalmente seguras dentro de una única base de código centralizada. Cada negocio cuenta con su propio entorno privado de datos, configuración y usuarios, garantizando máxima seguridad, actualizaciones instantáneas para todos y un rendimiento óptimo y escalable.
-            </p>
-          </div>
-
-          <div class="badges">
-            <div class="badge"><strong>2025</strong><span>Lanzamiento</span></div>
-            <div class="badge"><strong>Guayaquil</strong><span>Sede</span></div>
-            <div class="badge"><strong>Nube + SRI</strong><span>Tecnología</span></div>
-          </div>
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-layout">
+        <div class="faq-head reveal">
+          <p class="section-kicker">Preguntas frecuentes</p>
+          <h2>Resolvemos tus dudas</h2>
+          <p class="section-lead">¿Necesitas ayuda para migrar o integrar? Escríbenos por WhatsApp y te guiamos paso a paso.</p>
+          <a class="btn outline sm" href="https://wa.me/593987285191" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            Escribir por WhatsApp
+          </a>
         </div>
-        <ul class="timeline">
-          <li><span class="dot"></span><div><strong>2025</strong> Lanzamiento de la versión inicial con facturación electrónica nativa.</div></li>
-          <li><span class="dot"></span><div><strong>Hoy</strong> Más de 100 negocios optimizando sus inventarios y facturando en segundos.</div></li>
-        </ul>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>¿Los comprobantes emitidos en Logify son válidos ante el SRI?</summary>
+            <p>Sí. Todos los planes incluyen firma electrónica XAdES-BES y envío directo a los servicios web del SRI para la autorización oficial de facturas y documentos electrónicos en Ecuador.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo funciona el precio si tengo varias sucursales?</summary>
+            <p>El plan mensual cuesta <strong>$36/mes</strong> para tu sucursal principal (matriz). Por cada sucursal adicional se suma <strong>$25/mes</strong>. Todas incluyen inventario, compras, ventas, dashboard administrativo y comprobantes electrónicos SRI.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Hay límite de comprobantes o de usuarios?</summary>
+            <p>No. Tanto los comprobantes electrónicos como la cantidad de usuarios son <strong>ilimitados</strong> sin costo adicional.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo conectar mi propio sistema o tienda online?</summary>
+            <p>Sí. Todos los planes incluyen acceso a nuestra API REST / JSON con documentación técnica para integrar ERPs, plataformas SaaS, tiendas virtuales o sistemas de punto de venta propios.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto tiempo tarda la activación del sistema?</summary>
+            <p>La activación es inmediata tras la configuración inicial de tu empresa y firma electrónica. Además, puedes explorar la demo online ahora mismo.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <!-- Contacto -->
-    <section id="contacto" class="section alt fade-in-up">
+    <!-- Final CTA Banner -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>¿Hacemos tu primera factura juntos?</h2>
+            <p>Prueba el sistema online o cuéntanos qué necesitas y activamos tu negocio hoy mismo.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn white lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar demo online</a>
+            <a class="btn ghost-light lg" href="#contacto">Cotizar ahora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="section section-muted">
       <div class="container contact-grid">
-        <div class="card form">
+        <div class="contact-card reveal">
+          <p class="section-kicker">Contacto</p>
           <h2>Cuéntanos tu proyecto</h2>
-          <p class="section-lead">Respondemos en menos de 24h hábiles.</p>
-          <form id="contact-form">
-            <div class="grid-2">
+          <p class="section-lead">Respondemos en menos de 24 horas hábiles. Activación inmediata tras la configuración inicial.</p>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
               <label>Nombre*
                 <input name="name" required placeholder="Tu nombre" />
               </label>
@@ -537,78 +1039,125 @@
             <label>Empresa (opcional)
               <input name="company" placeholder="Nombre de tu empresa" />
             </label>
-            <label>¿Qué necesitas construir?*
-              <textarea name="message" rows="5" required placeholder="Cuéntanos objetivo, alcance, plazos y cualquier referencia."></textarea>
+            <label>¿Qué necesitas implementar?*
+              <textarea name="message" rows="4" required placeholder="Ej: POS para 2 sucursales, integración API, plan profesional..."></textarea>
             </label>
-            <label class="checkbox">
-              <input type="checkbox" required /> Acepto ser contactado (requerido)
+            <label class="checkbox-label">
+              <input type="checkbox" required />
+              <span>Acepto ser contactado (requerido)</span>
             </label>
-            <div class="actions">
-              <button class="btn primary" type="submit">Enviar</button>
-              <a class="btn ghost" id="whatsapp-btn" href="#">WhatsApp</a>
+            <div class="form-actions">
+              <button class="btn primary" type="submit">Enviar solicitud</button>
+              <button class="btn outline" id="whatsapp-btn" type="button">
+                <i class="fa-brands fa-whatsapp"></i>
+                Enviar por WhatsApp
+              </button>
             </div>
-            <p class="fine">Al enviar aceptas nuestra política de contacto. No compartimos tus datos con terceros.</p>
+            <p class="fine-print">No compartimos tus datos con terceros.</p>
           </form>
         </div>
-        <aside class="contact-aside">
-          <div class="info"><span>✉</span> logify@nexusfact.com</div>
-          <div class="info"><span>☎</span> +593 987 285 191</div>
-          <div class="info"><span>☎</span> +593 99 496 4832</div>
-          <div class="info"><span>📍</span> Guayaquil · Ecuador</div>
-          <p class="fine">Activación inmediata del sistema tras la configuración inicial.</p>
+
+        <aside class="contact-aside reveal">
+          <div class="info-card">
+            <h3>Canales directos</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-icon"><i class="fa-regular fa-envelope"></i></span>
+                <div>
+                  <small>Correo</small>
+                  <a href="mailto:logify@nexusfact.com">logify@nexusfact.com</a>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon"><i class="fa-solid fa-phone"></i></span>
+                <div>
+                  <small>Teléfono / WhatsApp</small>
+                  <a href="https://wa.me/593987285191" target="_blank" rel="noopener">+593 987 285 191</a>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon"><i class="fa-solid fa-phone"></i></span>
+                <div>
+                  <small>Soporte</small>
+                  <a href="tel:+593994964832">+593 99 496 4832</a>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <div>
+                  <small>Ubicación</small>
+                  <span>Guayaquil · Ecuador</span>
+                </div>
+              </li>
+            </ul>
+          </div>
         </aside>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-    <div>
-        <a class="brand" href="#home">
-          <img class="brand-logo" src="./assets/img/logo.jpeg" alt="Logify Logo" />
-          <span class="brand-name">Logify</span>
-        </a>
-        <p>Tu sistema de facturación y control de inventarios todo en uno. Rápido, seguro y 100% en la nube.</p>
-        <div class="socials">
-          <a aria-label="Instagram" href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a aria-label="Facebook" href="#"><i class="fa-brands fa-facebook"></i></a>
-          <a aria-label="TikTok" href="#"><i class="fa-brands fa-tiktok"></i></a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <img class="brand-logo" src="./assets/img/logo.jpeg" alt="Logify Logo" />
+            <span class="brand-name">Logify</span>
+          </a>
+          <p>Tu sistema de facturación electrónica, POS y control de inventarios en la nube para Ecuador.</p>
+          <div class="socials">
+            <a aria-label="Instagram" href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a aria-label="Facebook" href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a aria-label="TikTok" href="#"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Producto</h4>
+          <ul>
+            <li><a href="#producto">Punto de Venta (POS)</a></li>
+            <li><a href="#producto">Inventario y Kardex</a></li>
+            <li><a href="#planes">Planes y precios</a></li>
+            <li><a href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">Probar demo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Desarrolladores</h4>
+          <ul>
+            <li><a href="#desarrolladores">API REST / JSON</a></li>
+            <li><a href="https://api.nexusfact.com/swagger/" target="_blank" rel="noopener">Documentación Swagger</a></li>
+            <li><a href="#arquitectura">Arquitectura Multitenant</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:logify@nexusfact.com">logify@nexusfact.com</a></li>
+            <li><a href="https://wa.me/593987285191" target="_blank" rel="noopener">+593 987 285 191</a></li>
+            <li><a href="tel:+593994964832">+593 99 496 4832</a></li>
+            <li>Guayaquil · Ecuador</li>
+          </ul>
         </div>
       </div>
-      <div>
-        <h4>Navegación</h4>
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#soluciones">Soluciones</a></li>
-          <li><a href="#tecnologias">Tecnologías</a></li>
-          <li><a href="#por-que">¿Por qué?</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contáctanos</h4>
-        <ul>
-      <li>logify@nexusfact.com</li>
-      <li>+593 987 285 191</li>
-      <li>+593 99 496 4832</li>
-      <li>Guayaquil · Ecuador</li>
-        </ul>
-      </div>
-    </div>
-    <div class="container legal">
-      <small>© 2025 Logify. Todos los derechos reservados.</small>
-      <div class="links">
-        <a href="#">Términos</a>
-        <a href="#">Privacidad</a>
-        <a href="#home">Volver arriba ↑</a>
+
+      <div class="footer-legal">
+        <small>© 2026 Logify. Todos los derechos reservados.</small>
+        <div class="legal-links">
+          <a href="#">Términos</a>
+          <a href="#">Privacidad</a>
+          <a href="#home">Volver arriba ↑</a>
+        </div>
       </div>
     </div>
   </footer>
-    <!-- Botón flotante de WhatsApp -->
-    <a id="float-wa" href="#" aria-label="Hablar por WhatsApp" title="WhatsApp">
-      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M19.11 17.52c-.28-.14-1.64-.81-1.89-.9-.25-.09-.43-.14-.62.14-.19.28-.72.9-.89 1.08-.17.19-.33.21-.61.07-.28-.14-1.18-.43-2.25-1.38-.83-.74-1.39-1.66-1.55-1.94-.16-.28-.02-.43.12-.57.12-.12.28-.33.42-.5.14-.17.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.62-1.49-.85-2.05-.22-.53-.45-.46-.62-.47l-.53-.01c-.19 0-.5.07-.76.35-.26.28-.99.97-.99 2.37 0 1.39 1.02 2.74 1.16 2.93.14.19 2 3.04 4.83 4.26.68.29 1.21.46 1.62.59.68.21 1.3.18 1.79.11.55-.08 1.64-.67 1.87-1.31.23-.64.23-1.19.16-1.31-.07-.12-.25-.19-.53-.33zM16.02 3.2c-6.97 0-12.62 5.65-12.62 12.62 0 2.22.59 4.3 1.62 6.09L3.2 28.8l7.1-1.86c1.73.95 3.72 1.49 5.82 1.49 6.97 0 12.62-5.65 12.62-12.62S22.99 3.2 16.02 3.2zm0 22.83c-1.94 0-3.74-.57-5.25-1.55l-.38-.24-4.22 1.1 1.13-4.11-.25-.4a9.9 9.9 0 0 1-1.52-5.22c0-5.45 4.42-9.87 9.87-9.87s9.87 4.42 9.87 9.87-4.42 9.87-9.87 9.87z"/>
-      </svg>
-    </a>
+
+  <!-- Floating WhatsApp -->
+  <a id="float-wa" href="https://wa.me/593987285191" target="_blank" rel="noopener" aria-label="Hablar por WhatsApp" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 </body>
 </html>
