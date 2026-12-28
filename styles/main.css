@@ -1738,6 +1738,20 @@ h4 { font-size: 0.9rem; letter-spacing: -0.01em; }
   font-weight: 500;
   color: var(--fg-tertiary);
 }
+.calc-discount[hidden] { display: none; }
+.calc-discount {
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #166534;
+  text-align: center;
+}
+:root.theme-dark .calc-discount {
+  background: rgb(16 185 129 / 0.16);
+  color: #6ee7b7;
+}
 .plan-card {
   position: relative;
   padding: 26px 22px;

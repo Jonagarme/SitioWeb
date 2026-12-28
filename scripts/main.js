@@ -144,10 +144,11 @@ if (navDropdown) {
   }
 }
 
-// Branch pricing calculator ($36 matriz + $25 per extra branch)
+// Branch pricing calculator ($36 matriz + $25 per extra branch; 10% off extras when > 3 branches)
 const branchCountEl = document.getElementById('branch-count');
 const branchTotalEl = document.getElementById('branch-total');
 const branchBreakdownEl = document.getElementById('branch-breakdown');
+const branchDiscountEl = document.getElementById('branch-discount');
 const branchDec = document.getElementById('branch-dec');
 const branchInc = document.getElementById('branch-inc');
 
@@ -155,16 +156,32 @@ if (branchCountEl && branchTotalEl && branchBreakdownEl && branchDec && branchIn
   let branches = 1;
   const BASE = 36;
   const EXTRA = 25;
+  const DISCOUNT_RATE = 0.10;
+
+  const fmt = (val) => (Number.isInteger(val) ? `$${val}` : `$${val.toFixed(2)}`);
 
   const renderCalc = () => {
     const extras = branches - 1;
-    const total = BASE + extras * EXTRA;
+    const hasDiscount = branches > 3;
+    const extraPrice = hasDiscount ? EXTRA * (1 - DISCOUNT_RATE) : EXTRA;
+    const total = BASE + extras * extraPrice;
+    const saved = hasDiscount ? extras * EXTRA * DISCOUNT_RATE : 0;
+
     branchCountEl.textContent = String(branches);
-    branchTotalEl.innerHTML = `$${total}<span>/mes</span>`;
+    branchTotalEl.innerHTML = `${fmt(total)}<span>/mes</span>`;
     branchBreakdownEl.textContent =
       extras === 0
         ? `$${BASE} matriz`
-        : `$${BASE} matriz + ${extras} × $${EXTRA}`;
+        : `$${BASE} matriz + ${extras} × ${fmt(extraPrice)}`;
+
+    if (branchDiscountEl) {
+      if (hasDiscount) {
+        branchDiscountEl.textContent = `10% desc. aplicado en adicionales (ahorras ${fmt(saved)}/mes)`;
+        branchDiscountEl.hidden = false;
+      } else {
+        branchDiscountEl.hidden = true;
+      }
+    }
   };
 
   branchDec.addEventListener('click', () => {
@@ -464,7 +481,7 @@ const LOGIFY_MODULES = {
       cols: 2,
     },
     faqs: [
-      { q: '¿Cuánto cuesta cada sucursal adicional?', a: 'Tu sucursal principal (matriz) cuesta $36/mes. Cada sucursal adicional suma $25/mes e incluye exactamente los mismos módulos.' },
+      { q: '¿Cuánto cuesta cada sucursal adicional?', a: 'Tu sucursal principal (matriz) cuesta $36/mes. Cada sucursal adicional suma $25/mes e incluye los mismos módulos. Si tienes más de 3 sucursales, aplicamos un 10% de descuento en cada adicional ($22.50/mes c/u).' },
       { q: '¿Puedo invitar a mi contador?', a: 'Sí. Logify incluye usuarios ilimitados sin costo extra, así puedes crear accesos para tu contador, cajeros y administradores.' },
     ],
     art: `
