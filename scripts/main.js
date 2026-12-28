@@ -323,9 +323,9 @@ const LOGIFY_MODULES = {
         <div class="phone-mock">
           <div class="phone-notch"></div>
           <div class="scan-product">
-            <div class="scan-tag">ECUADOR</div>
-            <div class="scan-brand">CUMBRE</div>
-            <div class="scan-sub">CACAO 70%</div>
+            <div class="scan-tag">FARMACIA</div>
+            <div class="scan-brand">VITAMINA C</div>
+            <div class="scan-sub">1000 mg · 30 tabletas</div>
             <div class="barcode-overlay">
               <div class="bars" aria-hidden="true"></div>
               <span>2 000000 730011</span>
@@ -383,8 +383,8 @@ const LOGIFY_MODULES = {
       <span class="geo-star" aria-hidden="true">✦</span>
       <div class="flow-diagram">
         <div class="flow-card-top">
-          <div class="flow-title"><i class="fa-solid fa-cube"></i><strong>Café molido</strong></div>
-          <small>24 unidades en total</small>
+          <div class="flow-title"><i class="fa-solid fa-pills"></i><strong>Paracetamol 500mg</strong></div>
+          <small>24 cajas en total</small>
         </div>
         <div class="flow-line-v" aria-hidden="true"></div>
         <div class="flow-pill-lime"><i class="fa-solid fa-truck"></i><span>Traslado de 6</span></div>
@@ -394,14 +394,14 @@ const LOGIFY_MODULES = {
               <div class="awning purple"></div>
               <div class="store-body"><span class="win"></span><span class="door"></span></div>
             </div>
-            <div class="branch-label"><strong>Sucursal Norte</strong><span>18 a 12 unidades</span></div>
+            <div class="branch-label"><strong>Sucursal Norte</strong><span>18 a 12 cajas</span></div>
           </div>
           <div class="branch-box">
             <div class="store-svg" aria-hidden="true">
               <div class="awning lime"></div>
               <div class="store-body"><span class="win"></span><span class="door"></span></div>
             </div>
-            <div class="branch-label"><strong>Sucursal Sur</strong><span>6 a 12 unidades</span></div>
+            <div class="branch-label"><strong>Sucursal Sur</strong><span>6 a 12 cajas</span></div>
           </div>
         </div>
       </div>
