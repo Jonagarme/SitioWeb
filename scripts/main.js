@@ -163,20 +163,25 @@ if (branchCountEl && branchTotalEl && branchBreakdownEl && branchDec && branchIn
   const renderCalc = () => {
     const extras = branches - 1;
     const hasDiscount = branches > 3;
+    const regularTotal = BASE + extras * EXTRA;
     const extraPrice = hasDiscount ? EXTRA * (1 - DISCOUNT_RATE) : EXTRA;
     const total = BASE + extras * extraPrice;
-    const saved = hasDiscount ? extras * EXTRA * DISCOUNT_RATE : 0;
+    const saved = hasDiscount ? regularTotal - total : 0;
 
     branchCountEl.textContent = String(branches);
-    branchTotalEl.innerHTML = `${fmt(total)}<span>/mes</span>`;
+    branchTotalEl.innerHTML = hasDiscount
+      ? `<span class="calc-old">${fmt(regularTotal)}</span>${fmt(total)}<span>/mes</span>`
+      : `${fmt(total)}<span>/mes</span>`;
     branchBreakdownEl.textContent =
       extras === 0
         ? `$${BASE} matriz`
-        : `$${BASE} matriz + ${extras} × ${fmt(extraPrice)}`;
+        : hasDiscount
+          ? `$${BASE} matriz + ${extras} × ${fmt(extraPrice)} (−10%)`
+          : `$${BASE} matriz + ${extras} × $${EXTRA}`;
 
     if (branchDiscountEl) {
       if (hasDiscount) {
-        branchDiscountEl.textContent = `10% desc. aplicado en adicionales (ahorras ${fmt(saved)}/mes)`;
+        branchDiscountEl.textContent = `10% desc. en adicionales · ahorras ${fmt(saved)}/mes`;
         branchDiscountEl.hidden = false;
       } else {
         branchDiscountEl.hidden = true;
