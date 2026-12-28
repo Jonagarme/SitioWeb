@@ -109,6 +109,10 @@
                   <strong>Migración</strong>
                   <small>Trae tu historial sin perder datos.</small>
                 </a>
+                <a class="dropdown-item" href="#api-pagos" role="menuitem">
+                  <strong>API de pagos</strong>
+                  <small>Payphone, Pagomedios y factura automática SRI.</small>
+                </a>
               </div>
             </div>
             <div class="dropdown-footer">
@@ -155,6 +159,7 @@
       <a href="#modulo/descarga" data-module="descarga" class="drawer-sub">Descarga masiva</a>
       <a href="#modulo/contable" data-module="contable" class="drawer-sub">Sistema Contable (próx.)</a>
       <a href="#modulo/migracion" data-module="migracion" class="drawer-sub">Migración</a>
+      <a href="#api-pagos" class="drawer-sub">API de pagos</a>
       <a href="#desarrolladores">API</a>
       <a href="#planes">Precios</a>
       <a href="#arquitectura">Nosotros</a>
@@ -209,6 +214,7 @@
           <button type="button" class="mv-strip-item" data-strip="inventario"><i class="fa-solid fa-box"></i><span>Inventario</span></button>
           <button type="button" class="mv-strip-item" data-strip="sucursales"><i class="fa-solid fa-store"></i><span>Sucursales</span></button>
           <button type="button" class="mv-strip-item" data-strip="api"><i class="fa-solid fa-code"></i><span>API y Swagger</span></button>
+          <button type="button" class="mv-strip-item" data-strip="pagos"><i class="fa-solid fa-credit-card"></i><span>API de pagos</span></button>
           <button type="button" class="mv-strip-item" data-strip="portal"><i class="fa-solid fa-folder-open"></i><span>Portal de clientes</span></button>
           <button type="button" class="mv-strip-item" data-strip="pos"><i class="fa-solid fa-cash-register"></i><span>Punto de venta</span></button>
         </div>
@@ -802,6 +808,159 @@
   <span class="tok-key">"xml_url"</span>: <span class="tok-str">"https://api.nexusfact.com/xml/142.xml"</span>,
   <span class="tok-key">"ride_url"</span>: <span class="tok-str">"https://api.nexusfact.com/pdf/142.pdf"</span>
 }</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- API de Pagos Section (Payphone + Pagomedios + Facturación automática NexusFact) -->
+    <section id="api-pagos" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-kicker">API de Pagos · Ecuador</p>
+          <h2>Cobra en línea y factura automáticamente desde un solo lugar</h2>
+          <p class="section-lead">Unifica cobros con <strong>Payphone</strong> y <strong>Pagomedios</strong>, confirma pagos al instante, emite la factura electrónica ante el SRI (vía <strong>NexusFact</strong>) y administra comercios con máxima seguridad.</p>
+
+          <div class="pay-mode-tabs" role="tablist" aria-label="Vista de API de Pagos">
+            <button type="button" class="pay-mode-tab active" role="tab" aria-selected="true" data-pay-tab="business">
+              <i class="fa-solid fa-store"></i> Para tu negocio
+            </button>
+            <button type="button" class="pay-mode-tab" role="tab" aria-selected="false" data-pay-tab="tech">
+              <i class="fa-solid fa-code"></i> Para desarrolladores
+            </button>
+          </div>
+        </div>
+
+        <!-- Business / End-user friendly view -->
+        <div id="pay-panel-business" class="pay-panel active reveal">
+          <div class="pay-flow-grid">
+            <article class="pay-step">
+              <span class="pay-num">1</span>
+              <h3>Generas un link de cobro</h3>
+              <p>Desde tu tienda o sistema creas la orden de pago con <strong>Payphone</strong> o <strong>Pagomedios</strong>.</p>
+            </article>
+            <article class="pay-step">
+              <span class="pay-num">2</span>
+              <h3>Tu cliente paga seguro</h3>
+              <p>Tu comprador completa el pago con total seguridad directamente en la pasarela que elijas.</p>
+            </article>
+            <article class="pay-step">
+              <span class="pay-num">3</span>
+              <h3>Confirmación al instante</h3>
+              <p>Te avisamos automáticamente cuando el pago se confirma, sin revisar comprobantes a mano.</p>
+            </article>
+            <article class="pay-step">
+              <span class="pay-num">4</span>
+              <h3>Factura SRI automática</h3>
+              <p>La factura electrónica se emite sola vía <strong>NexusFact</strong> y recibes la clave de acceso lista.</p>
+            </article>
+          </div>
+
+          <div class="pay-benefits-grid">
+            <div class="pay-benefit">
+              <i class="fa-solid fa-plug"></i>
+              <div>
+                <strong>Una sola conexión</strong>
+                <span>Usa Payphone y Pagomedios con el mismo sistema (y suma nuevas pasarelas después).</span>
+              </div>
+            </div>
+            <div class="pay-benefit">
+              <i class="fa-solid fa-copy"></i>
+              <div>
+                <strong>Sin cobros ni facturas duplicadas</strong>
+                <span>Si algo se reenvía por error de internet, no se cobra ni se factura dos veces.</span>
+              </div>
+            </div>
+            <div class="pay-benefit">
+              <i class="fa-solid fa-rotate"></i>
+              <div>
+                <strong>Sin perder avisos</strong>
+                <span>Si tu sistema se cae un momento, reintentamos hasta que recibas la confirmación.</span>
+              </div>
+            </div>
+            <div class="pay-benefit">
+              <i class="fa-solid fa-sliders"></i>
+              <div>
+                <strong>Control total</strong>
+                <span>Consulta el estado de cada pago y su factura, o cancela cobros aún pendientes.</span>
+              </div>
+            </div>
+            <div class="pay-benefit">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div>
+                <strong>Seguridad cifrada</strong>
+                <span>Tus claves y credenciales de pago están cifradas y protegidas en todo momento.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-cta-row">
+            <a class="btn primary lg" href="#contacto">Solicitar API de pagos</a>
+            <button type="button" class="btn outline lg" id="open-pay-module">Ver vista completa</button>
+          </div>
+        </div>
+
+        <!-- Technical / Developer view -->
+        <div id="pay-panel-tech" class="pay-panel" hidden>
+          <div class="pay-tech-grid">
+            <article class="pay-tech-card">
+              <div class="pt-head">
+                <span class="pt-num">1</span>
+                <h3>Cobros para comercios</h3>
+                <span class="pt-auth">Bearer &lt;API_KEY&gt;</span>
+              </div>
+              <ul class="pt-list">
+                <li><code>POST /v1/payments/orders</code> Crea orden y genera link de pago en Payphone o Pagomedios. Soporta <code>Idempotency-Key</code>.</li>
+                <li><code>GET /v1/payments/orders/{order_id}</code> Estado del pago, transacciones y factura (<code>invoice_status</code>, <code>invoice_id</code> / clave SRI).</li>
+                <li><code>POST /v1/payments/orders/{order_id}/cancel</code> Cancela una orden solo si sigue en <code>PENDING</code>.</li>
+              </ul>
+            </article>
+
+            <article class="pay-tech-card">
+              <div class="pt-head">
+                <span class="pt-num">2</span>
+                <h3>Webhooks entrantes y salientes</h3>
+                <span class="pt-auth">HMAC-SHA256</span>
+              </div>
+              <ul class="pt-list">
+                <li><code>POST /v1/webhooks/{provider}</code> Guarda el evento crudo en <code>webhook_events</code>, verifica contra la pasarela, pasa a <code>PAID</code> y notifica.</li>
+                <li>Eventos salientes firmados al <code>webhook_url</code>: <code>order.paid</code>, <code>order.invoice.issued</code>, <code>order.invoice.failed</code>.</li>
+                <li>Reintentos en <code>outbound_webhook_deliveries</code> con backoff exponencial (<code>1m, 5m, 15m, 1h, 6h</code>; hasta 5 intentos).</li>
+              </ul>
+            </article>
+
+            <article class="pay-tech-card">
+              <div class="pt-head">
+                <span class="pt-num">3</span>
+                <h3>Facturación asíncrona (NexusFact)</h3>
+                <span class="pt-auth">SRI · Auto</span>
+              </div>
+              <ul class="pt-list">
+                <li>Toma órdenes <code>PAID</code> + <code>auto_invoice = 1</code> + <code>invoice_status = 'PENDING'</code> con bloqueo atómico.</li>
+                <li>Renueva y cachea automáticamente el JWT de NexusFact vía <code>POST /?login=1</code>.</li>
+                <li>Emite en <code>POST https://api.nexusfact.com/</code> con <code>formaPago: "20"</code>, guarda clave SRI y reintenta hasta 5 veces.</li>
+              </ul>
+            </article>
+
+            <article class="pay-tech-card">
+              <div class="pt-head">
+                <span class="pt-num">4</span>
+                <h3>Administración y Jobs</h3>
+                <span class="pt-auth">Bearer &lt;ADMIN_API_KEY&gt;</span>
+              </div>
+              <ul class="pt-list">
+                <li><code>GET / POST /v1/admin/merchants</code> Lista o da de alta comercios generando <code>api_key</code> y <code>webhook_secret</code>.</li>
+                <li><code>POST /v1/admin/merchants/{ruc}/gateways</code> Cifra credenciales con <code>AES-256-GCM</code> (PAYPHONE / PAGOMEDIOS).</li>
+                <li>Jobs: <code>/v1/admin/jobs/invoices</code>, <code>/webhooks</code> y <code>/expire-orders</code>.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="pay-extras-bar">
+            <span><i class="fa-solid fa-heart-pulse"></i> <code>GET /health</code></span>
+            <span><i class="fa-solid fa-book"></i> <code>/swagger/</code></span>
+            <span><i class="fa-solid fa-terminal"></i> CLI <code>bin/merchant.php</code></span>
+            <span><i class="fa-solid fa-file-lines"></i> Logs JSON en <code>storage/logs/</code></span>
+          </div>
         </div>
       </div>
     </section>

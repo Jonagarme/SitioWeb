@@ -942,6 +942,47 @@ const LOGIFY_MODULES = {
       </div>
     `,
   },
+  pagos: {
+    label: 'API de pagos',
+    icon: 'fa-credit-card',
+    iconTone: 'purple',
+    theme: 'blue',
+    title: 'API de pagos con facturación automática',
+    desc: 'Unifica cobros en Ecuador con Payphone y Pagomedios, confirma pagos al instante con webhooks HMAC-SHA256, factura automáticamente en NexusFact (SRI) y administra comercios.',
+    ctaPrimary: 'Solicitar credenciales',
+    ctaPrimaryHref: '#contacto',
+    highlights: [
+      { icon: 'fa-plug', title: 'Una sola conexión', text: 'Genera links de pago en Payphone o Pagomedios con idempotencia (Idempotency-Key).' },
+      { icon: 'fa-rotate', title: 'Webhooks resilientes', text: 'Firma HMAC-SHA256 y reintentos automáticos con backoff exponencial (1m a 6h).' },
+      { icon: 'fa-file-invoice', title: 'Factura SRI automática', text: 'Emite vía NexusFact con bloqueo atómico, JWT automático y formaPago "20".' },
+    ],
+    stepsTitle: 'Los 4 pilares de la API de Pagos',
+    steps: [
+      { title: '1. Cobros para comercios', text: 'POST /v1/payments/orders crea la orden y genera el link en Payphone o Pagomedios con Idempotency-Key. Consulta con GET /{order_id} o cancela en PENDING.', tags: ['POST /orders', 'GET /{order_id}', 'POST /cancel'] },
+      { title: '2. Webhooks entrantes y salientes', text: 'Verifica cada evento contra la pasarela y envía order.paid, order.invoice.issued y order.invoice.failed firmados con HMAC-SHA256 (hasta 5 reintentos).', tags: ['HMAC-SHA256', 'Backoff', '5 reintentos'] },
+      { title: '3. Facturación asíncrona (NexusFact)', text: 'Toma órdenes PAID con auto_invoice = 1 y bloqueo atómico, renueva el JWT vía POST /?login=1 y emite la factura SRI guardando la clave de acceso.', tags: ['JWT auto', 'formaPago: 20', 'SRI'] },
+      { title: '4. Administración y Jobs', text: 'Alta de comercios, cifrado AES-256-GCM de credenciales y jobs para facturación, reintentos de webhooks y expiración de órdenes. Incluye /health, /swagger/ y CLI.', tags: ['AES-256-GCM', 'Jobs', 'CLI'] },
+    ],
+    faqs: [
+      { q: '¿Qué pasarelas soporta actualmente?', a: 'Payphone y Pagomedios bajo una misma API REST, lista para incorporar nuevas pasarelas después.' },
+      { q: '¿Qué ocurre si mi servidor no responde al recibir un webhook?', a: 'El evento se almacena en outbound_webhook_deliveries y se reintenta con backoff exponencial (1m, 5m, 15m, 1h, 6h; hasta 5 intentos).' },
+      { q: '¿Cómo se protegen las credenciales de pago?', a: 'Todas las credenciales de pasarelas se cifran con AES-256-GCM y los endpoints administrativos requieren ADMIN_API_KEY.' },
+    ],
+    art: `
+      <span class="geo-arc" aria-hidden="true"></span>
+      <span class="geo-wave" aria-hidden="true"></span>
+      <span class="geo-star" aria-hidden="true">✦</span>
+      <div class="api-flow">
+        <div class="api-node-top"><i class="fa-solid fa-credit-card"></i> Payphone / Pagomedios</div>
+        <div class="api-node-endpoint"><span>&lt;/&gt;</span> POST /v1/payments/orders</div>
+        <div class="api-node-result">
+          <strong><i class="fa-solid fa-file-invoice"></i> Pago + Factura SRI</strong>
+          <small>order.paid · order.invoice.issued</small>
+          <div class="ok-line"><i class="fa-solid fa-circle-check"></i> Facturado en NexusFact</div>
+        </div>
+      </div>
+    `,
+  },
   api: {
     label: 'API e integraciones',
     icon: 'fa-code',
@@ -1148,6 +1189,40 @@ Object.entries(CARD_TO_MODULE).forEach(([id, slug]) => {
     card.addEventListener('click', () => openModuleView(slug));
   }
 });
+
+// API de Pagos mode tabs (Business vs Developer)
+const payModeTabs = document.querySelectorAll('.pay-mode-tab');
+const payPanelBusiness = document.getElementById('pay-panel-business');
+const payPanelTech = document.getElementById('pay-panel-tech');
+
+if (payModeTabs.length && payPanelBusiness && payPanelTech) {
+  payModeTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-pay-tab');
+      payModeTabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+      if (target === 'business') {
+        payPanelBusiness.hidden = false;
+        payPanelBusiness.classList.add('active');
+        payPanelTech.hidden = true;
+        payPanelTech.classList.remove('active');
+      } else {
+        payPanelTech.hidden = false;
+        payPanelTech.classList.add('active');
+        payPanelBusiness.hidden = true;
+        payPanelBusiness.classList.remove('active');
+      }
+    });
+  });
+}
+
+const openPayModuleBtn = document.getElementById('open-pay-module');
+if (openPayModuleBtn) {
+  openPayModuleBtn.addEventListener('click', () => openModuleView('pagos'));
+}
 
 // Wire "Ver detalles" button on Desktop pricing card
 document.querySelectorAll('[data-open-desktop]').forEach((btn) => {
