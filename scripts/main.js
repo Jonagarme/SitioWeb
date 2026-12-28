@@ -898,6 +898,50 @@ const LOGIFY_MODULES = {
       </div>
     `,
   },
+  escritorio: {
+    label: 'Sistema de escritorio',
+    icon: 'fa-desktop',
+    iconTone: 'blue',
+    theme: 'blue',
+    title: 'Sistema de escritorio: un solo pago, sin mensualidad',
+    desc: 'Instalación local en una sola máquina con todos los módulos incluidos. Sin cuotas mensuales y sin pagos de mantenimiento.',
+    ctaPrimary: 'Cotizar licencia',
+    ctaPrimaryHref: '#contacto',
+    highlights: [
+      { icon: 'fa-wallet', title: 'Un solo pago', text: 'Adquiere la licencia una sola vez sin mensualidades ni cargos recurrentes.' },
+      { icon: 'fa-wrench', title: 'Sin mantenimientos', text: 'Olvídate de pagos periódicos por mantenimiento del sistema.' },
+      { icon: 'fa-computer', title: 'Solo 1 máquina', text: 'Instalación dedicada y lista para operar en un único equipo.' },
+    ],
+    stepsTitle: 'Todos los módulos incluidos en tu PC',
+    steps: [
+      { title: 'Ventas (POS), caja y clientes', text: 'Cobra rápido desde tu equipo, busca clientes por cédula o RUC, aplica descuentos y realiza tu cierre de caja diario.', tags: ['POS', 'Cierre de caja', 'Proformas'] },
+      { title: 'Inventario, Kardex y catálogo', text: 'Controla existencias, entradas, salidas, precios, códigos de barra y alertas de stock mínimo.', tags: ['Inventario', 'Kardex', 'Catálogo'] },
+      { title: 'Compras y proveedores', text: 'Registra facturas de compra, gestiona proveedores y actualiza tu inventario y costos automáticamente.', tags: ['Compras', 'Proveedores', 'Costos'] },
+      { title: 'Dashboard y facturación electrónica SRI', text: 'Visualiza métricas administrativas y emite facturas, notas, retenciones y guías autorizadas por el SRI.', tags: ['Dashboard', 'SRI', 'XML + RIDE'] },
+    ],
+    faqs: [
+      { q: '¿Debo pagar mensualidad o mantenimiento después?', a: 'No. La licencia de escritorio es de un solo pago, sin mensualidad y sin mantenimientos.' },
+      { q: '¿En cuántas computadoras se puede instalar?', a: 'La licencia aplica para una sola máquina (equipo). Si necesitas operar múltiples sucursales o acceso desde cualquier lugar, te recomendamos el plan en la nube ($36/mes matriz + $25 por sucursal adicional).' },
+    ],
+    art: `
+      <span class="geo-arc" aria-hidden="true"></span>
+      <span class="geo-wave" aria-hidden="true"></span>
+      <span class="geo-star" aria-hidden="true">✦</span>
+      <div class="mv-ui-card">
+        <div class="mv-ui-header">
+          <strong><i class="fa-solid fa-desktop"></i> Logify Escritorio</strong>
+          <span class="mv-status-pill">Pago único</span>
+        </div>
+        <div class="mv-ui-rows">
+          <div class="mv-ui-row"><span>Mensualidad</span><strong>Ninguna ($0)</strong></div>
+          <div class="mv-ui-row"><span>Mantenimientos</span><strong>Ninguno ($0)</strong></div>
+          <div class="mv-ui-row"><span>Equipos permitidos</span><strong>1 sola máquina</strong></div>
+          <div class="mv-ui-row"><span>Módulos</span><strong>Todos incluidos</strong></div>
+        </div>
+        <div class="mv-ui-footer"><span>Facturación SRI</span><strong>Activa ✓</strong></div>
+      </div>
+    `,
+  },
   api: {
     label: 'API e integraciones',
     icon: 'fa-code',
@@ -1103,6 +1147,11 @@ Object.entries(CARD_TO_MODULE).forEach(([id, slug]) => {
   if (card) {
     card.addEventListener('click', () => openModuleView(slug));
   }
+});
+
+// Wire "Ver detalles" button on Desktop pricing card
+document.querySelectorAll('[data-open-desktop]').forEach((btn) => {
+  btn.addEventListener('click', () => openModuleView('escritorio'));
 });
 
 if (mvBackBtn) {
