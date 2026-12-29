@@ -1298,6 +1298,20 @@ const handleHashRoute = () => {
 window.addEventListener('hashchange', handleHashRoute);
 handleHashRoute();
 
+// Floating Scroll to Top button
+const scrollTopBtn = document.getElementById('scroll-top');
+if (scrollTopBtn) {
+  const toggleScrollTop = () => {
+    const show = window.scrollY > 360;
+    scrollTopBtn.hidden = !show;
+  };
+  window.addEventListener('scroll', toggleScrollTop, { passive: true });
+  toggleScrollTop();
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 // Scroll reveal animation
 const reveals = document.querySelectorAll('.reveal');
 if (reveals.length && 'IntersectionObserver' in window) {
