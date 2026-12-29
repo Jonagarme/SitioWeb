@@ -675,6 +675,160 @@ h4 { font-size: 0.9rem; letter-spacing: -0.01em; }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ============================================================
+   Product Suite Hub (Home Vitrina — All 4 Products)
+   ============================================================ */
+.hub-section {
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--border-subtle);
+}
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.hub-card {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.hub-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-float);
+}
+.hub-card.featured {
+  border-width: 1.5px;
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 38%);
+}
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hub-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 18px;
+}
+.hub-icon.emerald { background: linear-gradient(135deg, #006b4f, #059669); }
+.hub-icon.cobalt { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); }
+.hub-icon.purple { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+.hub-icon.teal { background: linear-gradient(135deg, #0f766e, #0d9488); }
+.hub-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-default);
+  color: var(--fg-secondary);
+}
+.hub-card h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+.hub-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg-secondary);
+  flex: 1;
+}
+.hub-meta {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hub-price {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--fg-primary);
+  letter-spacing: -0.02em;
+}
+.hub-price span {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--fg-tertiary);
+  margin-left: 2px;
+}
+.hub-note {
+  font-size: 12px;
+  color: var(--fg-tertiary);
+}
+.hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Quick decision strip */
+.hub-decide {
+  margin-top: 28px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-default);
+}
+.hub-decide-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-tertiary);
+  margin-bottom: 14px;
+}
+.hub-decide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.decide-item {
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.decide-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.decide-item small {
+  display: block;
+  font-size: 12px;
+  color: var(--fg-tertiary);
+  margin-bottom: 3px;
+}
+.decide-item strong {
+  font-size: 13.5px;
+  color: var(--accent-text);
+}
+
+@media (max-width: 960px) {
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-decide-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hub-decide-grid { grid-template-columns: 1fr; }
+}
+
 /* Pillars strip */
 .pillars-strip {
   border-top: 1px solid var(--border-subtle);

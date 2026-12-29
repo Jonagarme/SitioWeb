@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="./styles/main.css?v=2" />
-  <script defer src="./scripts/main.js?v=2"></script>
+  <link rel="stylesheet" href="./styles/main.css?v=3" />
+  <script defer src="./scripts/main.js?v=3"></script>
 </head>
 <body>
   <!-- Header -->
@@ -266,23 +266,26 @@
     <section id="home" class="hero">
       <div class="container hero-inner">
         <div class="hero-copy reveal">
-          <a href="#planes" class="eyebrow-pill">
+          <a href="#productos-hub" class="eyebrow-pill">
             <span class="dot-live" aria-hidden="true"></span>
-            <span>Facturación electrónica autorizada por el SRI</span>
+            <span>Ecosistema Logify &amp; NexusFact · Ecuador</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
 
-          <h1>Facturación electrónica y <span class="text-accent">POS</span> en Ecuador</h1>
+          <h1>Software y APIs para vender, cobrar y <span class="text-accent">facturar</span> en Ecuador</h1>
           <p class="hero-lead">
-            Emite comprobantes al SRI en segundos, controla el inventario y Kardex de cada sucursal y conecta tu negocio por API REST. Todo en una sola plataforma en la nube.
+            Desde un punto de venta en la nube o de escritorio hasta APIs de facturación electrónica SRI y cobros en línea con Payphone y Pagomedios. Elige la solución que tu negocio necesita.
           </p>
 
           <div class="hero-actions">
-            <a class="btn primary lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">
-              Probar demo online
+            <a class="btn primary lg" href="#productos-hub">
+              Ver todos los productos
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a class="btn outline lg" href="https://logify.nexusfact.com/login.php" target="_blank" rel="noopener">
+              Ingresar
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
-            <a class="btn outline lg" href="#contacto">Cotizar ahora</a>
           </div>
 
           <div class="trust-row">
@@ -346,6 +349,114 @@
               <img id="shot-productos" class="shot" src="./assets/img/productos.png" alt="Catálogo de productos en Logify" data-url="app.logify.com/products" />
               <img id="shot-kardex" class="shot" src="./assets/img/kardex.png" alt="Control de inventario Kardex en Logify" data-url="app.logify.com/inventory/kardex" />
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Suite Hub (All Products Showcase) -->
+    <section id="productos-hub" class="section hub-section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-kicker">Nuestros productos</p>
+          <h2>Todo lo que necesitas para operar y crecer</h2>
+          <p class="section-lead">Cuatro soluciones independientes o combinables, pensadas para comercios, empresas multisucursal y desarrolladores en Ecuador.</p>
+        </div>
+
+        <div class="hub-grid reveal">
+          <!-- 1. Logify Nube -->
+          <article class="hub-card featured">
+            <div class="hub-card-top">
+              <div class="hub-icon emerald"><i class="fa-solid fa-cloud"></i></div>
+              <span class="hub-tag">Nube · POS + Inventario + SRI</span>
+            </div>
+            <h3>Logify Nube</h3>
+            <p>Sistema completo para tiendas, farmacias y negocios con una o varias sucursales. Inventario, Kardex, compras, ventas, cierre de caja, proformas y facturación SRI.</p>
+            <div class="hub-meta">
+              <span class="hub-price">$36<span>/mes matriz</span></span>
+              <span class="hub-note">+$25 sucursal · −10% si son &gt;3 · ilimitado</span>
+            </div>
+            <div class="hub-actions">
+              <a class="btn dark sm" href="#modulo/pos" data-module="pos">Ver detalles <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn outline sm" href="#planes">Calcular precio</a>
+            </div>
+          </article>
+
+          <!-- 2. Logify Escritorio -->
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <div class="hub-icon cobalt"><i class="fa-solid fa-desktop"></i></div>
+              <span class="hub-tag">Licencia local · 1 máquina</span>
+            </div>
+            <h3>Logify Escritorio</h3>
+            <p>Instalación directa en una sola computadora con todos los módulos incluidos: inventario, compras, ventas, dashboard administrativo y comprobantes electrónicos SRI.</p>
+            <div class="hub-meta">
+              <span class="hub-price">Pago único</span>
+              <span class="hub-note">Sin mensualidad · Sin mantenimientos</span>
+            </div>
+            <div class="hub-actions">
+              <a class="btn dark sm" href="#modulo/escritorio" data-module="escritorio">Ver detalles <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn outline sm" href="#contacto">Cotizar licencia</a>
+            </div>
+          </article>
+
+          <!-- 3. API de Facturación NexusFact -->
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <div class="hub-icon purple"><i class="fa-solid fa-code"></i></div>
+              <span class="hub-tag">Desarrolladores · REST / JSON</span>
+            </div>
+            <h3>API de Facturación (NexusFact)</h3>
+            <p>Conecta tu ERP, SaaS o tienda online. Envía un JSON y NexusFact genera, firma con XAdES-BES y autoriza ante el SRI sin colisiones de secuenciales.</p>
+            <div class="hub-meta">
+              <span class="hub-price">Multi-RUC</span>
+              <span class="hub-note">Documentación pública en Swagger</span>
+            </div>
+            <div class="hub-actions">
+              <a class="btn dark sm" href="#modulo/api" data-module="api">Ver detalles <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn outline sm" href="https://api.nexusfact.com/swagger/" target="_blank" rel="noopener">Abrir Swagger</a>
+            </div>
+          </article>
+
+          <!-- 4. API de Pagos -->
+          <article class="hub-card">
+            <div class="hub-card-top">
+              <div class="hub-icon teal"><i class="fa-solid fa-credit-card"></i></div>
+              <span class="hub-tag">Payphone · Pagomedios · SRI</span>
+            </div>
+            <h3>API de Pagos</h3>
+            <p>Genera links de cobro en Payphone y Pagomedios con idempotencia, confirma pagos vía webhooks HMAC-SHA256 y emite la factura electrónica automáticamente en NexusFact.</p>
+            <div class="hub-meta">
+              <span class="hub-price">Cobro + Factura</span>
+              <span class="hub-note">AES-256-GCM · Reintentos automáticos</span>
+            </div>
+            <div class="hub-actions">
+              <a class="btn dark sm" href="#modulo/pagos" data-module="pagos">Ver detalles <i class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn outline sm" href="#api-pagos">Ver cómo funciona</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quick Decision Strip -->
+        <div class="hub-decide reveal">
+          <div class="hub-decide-title">¿Cuál producto me conviene?</div>
+          <div class="hub-decide-grid">
+            <a href="#modulo/pos" data-module="pos" class="decide-item">
+              <small>Tienda, farmacia o sucursales</small>
+              <strong>Logify Nube →</strong>
+            </a>
+            <a href="#modulo/escritorio" data-module="escritorio" class="decide-item">
+              <small>1 sola PC sin mensualidades</small>
+              <strong>Logify Escritorio →</strong>
+            </a>
+            <a href="#modulo/api" data-module="api" class="decide-item">
+              <small>Integrar ERP, SaaS o sistema propio</small>
+              <strong>API NexusFact →</strong>
+            </a>
+            <a href="#modulo/pagos" data-module="pagos" class="decide-item">
+              <small>Cobrar en línea y facturar solo</small>
+              <strong>API de Pagos →</strong>
+            </a>
           </div>
         </div>
       </div>
